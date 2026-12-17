@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宜蘭去哪玩(活動彙整板)</title>
+<meta name="description" content="宜蘭去哪玩(活動彙整板)：每日活動 × 週末假日精選 × 親子專區，一張圖看懂。行事曆收錄 2026-12-17 至 2027-01-03 每日宜蘭活動，點日期看當天活動。">
+<meta property="og:title" content="宜蘭去哪玩(活動彙整板)">
+<meta property="og:description" content="每日活動 × 週末假日精選 × 親子專區，一張圖看懂">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="宜蘭去哪玩(活動彙整板)">
+<meta name="twitter:description" content="每日活動 × 週末假日精選 × 親子專區，一張圖看懂">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4f1;--teal:#0d5c52;--orange:#e86a17;--amber:#d99a16;--red:#c8402e;--night:#0b2e35;--card:#fff;--ink:#17352f;--mut:#5b726c}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 48px}
+.rain{background:#f7b731;color:#3a2a00;padding:14px 18px;font-weight:500}
+.rain b{font-size:1.05rem}
+.hero{background:linear-gradient(160deg,var(--night),var(--teal));color:#fff;padding:44px 22px 34px;border-radius:0 0 24px 24px}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:clamp(2.2rem,7vw,3.6rem);margin:0 0 10px}
+.hero.sub{font-size:clamp(1.05rem,3.5vw,1.4rem);font-weight:700;color:#ffe9d2}
+.hero.note{opacity:.88;line-height:1.7;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border-radius:16px;padding:18px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.stat b{font-size:2rem;color:var(--teal);display:block}.stat.o b{color:var(--orange)}
+h2{font-family:"Noto Serif TC",serif;color:var(--night);margin:34px 0 6px}
+.lead{color:var(--mut);line-height:1.7}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card.core{border:2px solid var(--orange)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:700;margin-right:6px;background:#e3efe9;color:var(--teal)}
+.badge.kid{background:#ffe3cf;color:#a34a08}.badge.free{background:#dff3e4;color:#146c2e}.badge.fb{background:#dbeafe;color:#1d4ed8}.badge.type{background:#f3ead8;color:#7a5a12}
+.meta{color:var(--mut);line-height:1.65}.card h3{margin:6px 0}
+a{color:var(--teal)}
+.calhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{font:inherit;border:1px solid #c9d8d2;background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:700;color:var(--teal)}
+button.on{background:var(--teal);color:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.dow{text-align:center;font-weight:700;color:var(--mut);padding:4px}
+.day{background:#fff;border-radius:12px;min-height:74px;padding:7px;cursor:pointer;border:2px solid transparent;position:relative}
+.day.n{font-weight:900;font-size:1.05rem}.day.hol{font-size:.68rem;color:var(--red);font-weight:700}
+.day.red.n{color:var(--red)}.day.sel{background:var(--teal);color:#fff}.day.sel.n{color:#fff}.day.today{border-color:var(--amber)}
+.day.cnt{position:absolute;top:6px;right:8px;font-size:.75rem;color:var(--mut);font-weight:700}.day.sel.cnt{color:#fff}
+.dots{margin-top:4px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.dot.o{background:var(--orange)}.dot.g{background:#2e9e5b}.day.sel.dot{box-shadow:0 0 0 2px #fff}
+.legend{color:var(--mut);font-size:.9rem;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.grid.card{margin:0}
+.alert{background:#fdecea;border:1px solid #f3c1ba;border-radius:14px;padding:14px 18px;line-height:1.7}
+.bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:8px 0}
+.bar{height:18px;background:#e3efe9;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.bar i.o{background:var(--orange)}
+.tl{position:relative;margin:8px 0}.tl-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:6px 0;font-size:.9rem}
+.tl-track{position:relative;height:20px;background:#e8f0ec;border-radius:8px}
+.tl-bar{position:absolute;top:3px;height:14px;border-radius:7px;background:#2e9e5b}.tl-bar.core{background:var(--orange)}.tl-bar.family{background:var(--amber)}
+textarea{width:100%;min-height:180px;border-radius:12px;border:1px solid #c9d8d2;padding:12px;font:inherit;line-height:1.6}
+label.chk{display:flex;gap:9px;align-items:flex-start;background:#fff;border-radius:12px;padding:10px 12px;margin:7px 0;cursor:pointer}
+footer{color:var(--mut);line-height:1.8;font-size:.92rem;margin-top:40px}
+@media(max-width:560px){.day{min-height:62px;padding:5px}.tl-row{grid-template-columns:104px 1fr}}
+</style></head><body>
+<div class="rain"><b>☔ 雨天提醒｜這週末礁溪預報有雨</b><br>12/19（六）白天陣雨約 40%、夜間約 60%；12/20（日）白天降雨約 70%、高溫只有 17°C。戶外晚會和賞鷹活動出發前請先看主辦單位公告，並記得帶傘、穿暖一點。</div>
+<div class="wrap">
+<header class="hero"><h1>宜蘭去哪玩？</h1><div class="sub">每日活動 × 週末假日精選 × 親子專區，一張圖看懂</div>
+<p class="note">資料整理於 2026 年 12 月 17 日，含 Facebook 公開貼文新增活動；出發前請再確認主辦單位公告，報名、名額與票價以各活動頁面為準，戶外活動遇雨可能調整。</p></header>
+<section class="stats" id="stats"></section>
+
+<h2>行事曆｜點日期看當天活動</h2>
+<p class="lead">收錄每日宜蘭活動到 2027-01-03，每 2 天更新往後滾動。週六、週日與紅字放假日以紅字標示；橘點＝有親子活動、綠點＝有其他活動、兩種都有就雙點並排，數字＝當天總場次。含展期中展覽與夜間燈飾，各場館休館日不列。</p>
+<div class="calhead"><button id="prevM">‹ 上個月</button><b id="calTitle"></b><button id="nextM">下個月 ›</button><button id="goSat">回到最近週六</button></div>
+<div class="cal" id="cal"></div>
+<p class="legend">圖例：<span style="color:var(--red);font-weight:700">紅字＝週末／放假日</span>　<span class="dot o"></span>有親子活動　<span class="dot g"></span>有其他活動　<span class="dot o"></span><span class="dot g"></span>兩種都有　平日也有活動可點。收錄範圍 2026-12-17 至 2027-01-03，範圍外顯示尚未收錄。紅字依行政院人事行政總處辦公日曆；各場館休館日（週一、週三、每月最後一天等）已排除。</p>
+<h3 id="dayTitle"></h3><div id="dayList"></div>
+
+<h2>本週末兩大重頭戲</h2>
+<p class="lead">冬戀蘭陽溫泉季在這個週末收尾，兩晚卡司不同；週日晚上還有縣府聖誕晚會。</p>
+<div class="grid">
+<div class="card"><span class="badge">12/19（六）礁溪五峰旗重劃區</span><h3>創作主題晚會：陳昇 &amp; 新寶島康樂隊</h3><p class="meta">震樂堂、小男孩樂團同台。美食市集 18:00–21:00、音樂會 19:00–21:00，免費。礁溪車站／轉運站有免費接駁。</p></div>
+<div class="card"><span class="badge">12/20（日）礁溪五峰旗重劃區</span><h3>流行主題晚會：玖壹壹壓軸</h3><p class="meta">Jeffery C、KAXA、BCRUSH、SATURNDAY、ELL&amp;s、黃瑋昕同台。市集 18:00–21:00、音樂會 19:00–21:00，免費。</p></div>
+</div>
+<p class="alert"><b>週日晚二選一：</b>礁溪玖壹壹 19:00–21:00 與宜蘭運動公園體育館前縣府聖誕音樂晚會（市集 16:00 起、晚會 19:00–21:30）重疊，選一場慢慢玩，不要趕場。</p>
+
+<h2>一天時間軸</h2>
+<p class="lead">橫條是活動時段，橘色就是親子活動。白天親子最密，傍晚以後換市集、燈飾和音樂會接力。（9:00–23:00；多場次以第一場畫條，二結王公文化節時段依廟方公告未畫入。）</p>
+<div><button class="tlbtn on" data-d="2026-12-19">12/19（六）</button> <button class="tlbtn" data-d="2026-12-20">12/20（日）</button></div>
+<div id="timeline" style="margin-top:12px"></div>
+<p class="legend"><span class="dot o"></span>親子首選　<span class="dot" style="background:var(--amber)"></span>親子友善　<span class="dot g"></span>一般活動</p>
+
+<h2>親子專區｜帶孩子先看這裡</h2>
+<p class="lead">週六是親子黃金日：傳藝縣民日免費，福利熊見面會、吃湯圓、布袋戲同一天。設籍宜蘭或身分證 G 開頭 12/19、20 持證免費入園（未滿 6 歲或 115 公分以下本來就免費）。Facebook 新增的綠舞餅乾 DIY 兩天下午都有，週日羅東還有全英文親子派對，先確認預約與名額。</p>
+<div class="grid" id="kids"></div>
+
+<h2>本週末、假日活動清單</h2>
+<p class="lead">列 12/19（六）、12/20（日），依日期分組、組內依時間排序。當週紅字放假日一併列入（本週 12/14–12/20 無紅字假日，下週 12/25 行憲紀念日在行事曆點當天看）。</p>
+<div id="filters"></div><div id="featured"></div>
+
+<h2>這樣排最順</h2>
+<p class="lead">兩條一日路線：白天親子與市集，晚上燈飾和音樂會，不用來回跑。</p>
+<div class="grid">
+<div class="card"><h3>週六親子線（五結 → 礁溪）</h3><p class="meta">10:30 傳藝《齊天大聖嬉遊記》（縣民免費）→ 11:00 福利熊、蘋狗、毛筆頭見面會（廣孝堂）→ 13:00 兒童布袋戲 → 15:00 一起吃湯圓（廣孝堂）→ 傍晚中興文創聖誕小鎮市集、看 12 公尺聖誕樹點燈 → 19:00 礁溪五峰旗聽陳昇，先逛美食市集。</p></div>
+<div class="card"><h3>週日輕鬆線（宜蘭市 → 二選一）</h3><p class="meta">10:00 宜蘭文學館假日故事劇場（免費免報名）→ 白天傳藝再訪或中興文創《追光》→ 16:00 宜蘭運動公園體育館前聖誕市集 → 17:00 縣議會紅磚道纏花聖誕樹整點燈光秀 → 19:00 二選一：縣府聖誕晚會或礁溪玖壹壹。</p></div>
+</div>
+
+<h2>複製週末、假日重點</h2>
+<p class="lead">勾選想分享的場次（12/19、20，當週紅字假日一併列入，本週無），只複製勾選的，依日期分段，附雨天提醒與頁面網址，貼到 LINE 或社群就能分享。</p>
+<div id="presets"></div>
+<p><b id="chkCount"></b>　<button id="copyBtn">複製勾選重點</button></p>
+<div id="checks"></div>
+<h3>複製預覽</h3><textarea id="preview" readonly></textarea>
+
+<h2>用圖表看這個週末</h2>
+<p class="lead">以下圖表以 12/19–12/20 週末精選 21 項活動、兩天共 31 個場次計算；同一活動兩天都有，算兩場。</p>
+<div id="charts"></div>
+
+<footer>
+<h2>資料來源</h2>
+<p>整理於 2026-12-17，時間地點以主辦單位最新公告為準。</p>
+<ul id="sources"></ul>
+<p>本頁為活動資訊整理，非主辦公告；票價、場次、接駁以主辦為準。Facebook 新增活動請先確認報名、名額與票價。</p>
+<p><b>製作者：郭小露</b><br>聯繫資訊：<a href="mailto:reesehuangwork@gmail.com">reesehuangwork@gmail.com</a></p>
+</footer>
+</div>
+<script>
+const PAGE_URL="https://reesehuangwork-ops.github.io/yilanplay/";
+const RAIN="這週末礁溪預報有雨：12/19（六）白天陣雨約 40%、夜間約 60%；12/20（日）白天降雨約 70%、高溫只有 17°C。戶外晚會和賞鷹活動出發前請先看主辦單位公告，並記得帶傘、穿暖一點。";
+const GL="https://www.gliserland.com/12-19%e3%80%8112-20-%e5%ae%9c%e8%98%ad%e9%80%b1%e6%9c%ab%e6%b4%bb%e5%8b%95%ef%bd%9c10%e5%a4%a7%e8%81%96%e8%aa%95%e5%b8%82%e9%9b%86%e3%80%81%e5%86%ac%e6%88%80%e8%98%ad%e9%99%bd%e6%ba%ab%e6%b3%89/";
+const LG="https://www.linego.me/news/6799",ET="https://www.ettoday.net/news/20261130/3280983.htm",YG="https://www.e-land.gov.tw/News_Content.aspx?n=2720&s=413171",HS="https://picnicstory.tw/yilan-hot-spring-festival-2026/";
+// id,dates,time,start,end,name,place,area,type,kid,free,fb,fee,desc,src
+const EV=[
+["art",["2026-12-19","2026-12-20"],"09:00–12:00、13:00–17:00",9,17,"《虛實交映》日本當代女性藝術展","羅東文化工場2F天空藝廊（羅東鎮純精路一段96號）","羅東","展覽","none",1,0,"免費","15 位日本女性藝術家，含草間彌生、蜷川實花、小松美羽，展至 2027/3/14。",GL],
+["chuanyi",["2026-12-19","2026-12-20"],"09:00–18:00",9,18,"傳藝縣民日・免費入園","宜蘭傳藝園區（五結鄉五濱路二段201號）","五結","親子體驗","core",0,0,"縣民持證免費","設籍宜蘭或身分證 G 開頭憑證免費入園；一般全票 150 元，未滿 6 歲免費。",ET],
+["fb-carnival",["2026-12-19"],"09:30 開幕・09:30–15:00",9.5,15,"蘭陽好宜家 多元文化教育嘉年華","宜蘭運動公園體育館","宜蘭市","嘉年華","family",0,1,"入場費用貼文未公告・有免費特色美食試吃","本土語言與國際文化、環境教育、多元攤位體驗，室內雨天也適合。請先確認入場與節目。","https://www.facebook.com/NancyLee.iln.csbc/posts/pfbid02R9JjFAwNJGKGaMc5krfYPBrUzW1wwAyQLBwepWpkfAJ2SfesyYo4NFg4px6e5BPSl"],
+["baby",["2026-12-19"],"10:00–11:00",10,11,"小寶貝聽故事（0–3歲）","化龍一村（宜蘭市武營街71巷70號）","宜蘭市","親子劇場","core",1,0,"免費・免報名","醜小鴨故事劇團：手指謠、律動、繪本故事。","https://www.wekengo.tw/event/n17aqf/xiao-bao-bei-ting-gu-shi-ying-you-er-gu-shi"],
+["town",["2026-12-19","2026-12-20"],"10:00–18:00",10,18,"興創村市集・聖誕小鎮","中興文化創意園區光合屋、戲棚下（五結鄉中正路二段6之8號）","五結","市集","family",1,0,"園區免費入場","手作飾品、編織、插畫、甜點、聖誕選物。",GL],
+["light",["2026-12-19","2026-12-20"],"有料倉庫 10:00–18:00・聖誕樹 17:00–22:00",10,18,"映像節《追光 LIGHT CHASING》","中興文化創意園區","五結","展覽","family",1,0,"依展區規定","光影展＋12 公尺聖誕樹＋南榕廣場夜間裝置。",GL],
+["qitian",["2026-12-19","2026-12-20"],"每日 10:30、14:00（約45分鐘）",10.5,11.25,"駐園大戲《齊天大聖嬉遊記》","宜蘭傳藝園區","五結","親子劇場","core",0,0,"入園：縣民日免費","孫悟空結合傳統戲劇，兩天各兩場。",GL],
+["fuli",["2026-12-19"],"11:00 廣孝堂・下午文昌街",11,11.5,"傳藝吉祥物見面會：福利熊、蘋狗、毛筆頭","宜蘭傳藝園區（五結鄉五濱路二段201號）","五結","親子劇場","core",0,0,"入園：縣民日免費","拍照互動，雨天改巧藝館。下午場 14:00／14:30 公告不一，以園區當日公告為準。",ET],
+["budaixi",["2026-12-19","2026-12-20"],"每日 13:00、15:30",13,13.75,"兒童布袋戲《媽祖虎爺降魔錄》","宜蘭傳藝園區廟埕廣場","五結","親子劇場","core",0,0,"入園：縣民日免費","五洲勝義閣掌中劇團演出。",LG],
+["fb-cookie",["2026-12-19","2026-12-20"],"14:30–16:00",14.5,16,"綠舞聖誕餅乾彩繪 DIY","綠舞國際觀光飯店蝶舞咖啡廳","五結","親子體驗","core",0,1,"NT$399／組","5 片聖誕造型餅乾＋裝飾材料＋莓果氣泡飲＋杯子蛋糕。請先確認是否需預約與名額。","https://www.facebook.com/dwsresort/posts/pfbid02XoN2b8eUQRZpVGD48K1FGN1Tk5yitjEscphmL2ph9HsTrhKWqvkCnfpCNDF5fUoKl"],
+["tangyuan",["2026-12-19"],"15:00–16:00",15,16,"一起吃湯圓・冬至配對遊戲","宜蘭傳藝園區廣孝堂","五結","親子體驗","core",0,0,"入園：縣民日免費","與演員配對口味免費換湯圓；集章明信片或消費滿 499 元發票可參加。","https://travel.udn.com/travel/story/7210/9917733"],
+["lit",["2026-12-20"],"10:00 起",10,11,"宜蘭文學館假日故事劇場","宜蘭文學館","宜蘭市","親子劇場","core",1,0,"免費・免報名","《我是貓也、短鼻象、雷克斯的痛痛牙》，自由入場，結束時間以館方公告為準。",LG],
+["fb-globalart",["2026-12-20"],"10:00–12:00",10,12,"Global Art Christmas Party with Santa 全英文親子派對","Global Art 宜蘭羅東畫室","羅東","親子體驗","core",0,1,"NT$500・LINE 私訊報名","與聖誕老人的全英文親子派對，名額請先確認。","https://www.facebook.com/globalart.yilanlotong/posts/pfbid0ba7HmeoWV6ZgyCni9U47dbQ9f3f4omrR1kMLv5qw9tTt238dft69kPRkZyGcpKd7l"],
+["county-xmas",["2026-12-20"],"市集 16:00 起・晚會 19:00–21:30",16,21.5,"縣府聖誕音樂晚會＋聖誕市集","宜蘭運動公園體育館前（宜蘭市中山路一段755號）","宜蘭市","聖誕節慶","family",1,0,"戶外活動・自由參加","「愛在聖誕愛在宜蘭」壓軸，小吃市集與音樂晚會；與礁溪玖壹壹重疊，二選一。","https://money.udn.com/money/story/122328/9917946"],
+["yilan-lights",["2026-12-19","2026-12-20"],"17:00–22:00・整點音樂燈光秀",17,22,"蘭陽歡樂迎耶誕燈區","宜蘭縣議會紅磚道暨議會門口","宜蘭市","燈飾","family",1,0,"免費","12 公尺纏花聖誕樹、8 公尺歌仔戲聖誕老人、耶誕列車，17:00–21:00 整點燈光秀，展至 2027/2/21。",YG],
+["tangwei",["2026-12-19","2026-12-20"],"17:00–23:00 亮燈",17,23,"四季映湯燈飾・湯圍溝溫泉公園","礁溪湯圍溝溫泉公園","礁溪","燈飾","family",1,0,"免費","5.5 公尺泡湯巨人與蘭陽四季光影步道，展至 2027/2/21。",YG],
+["concert-sat",["2026-12-19"],"市集 18:00–21:00・音樂會 19:00–21:00",18,21,"溫泉季音樂會：陳昇 & 新寶島康樂隊","礁溪五峰旗重劃區","礁溪","音樂會","family",1,0,"免費","震樂堂、小男孩樂團同台；食旅特展美食市集，消費滿 500 元可抽獎。",HS],
+["concert-sun",["2026-12-20"],"市集 18:00–21:00・音樂會 19:00–21:00",18,21,"溫泉季音樂會：玖壹壹壓軸","礁溪五峰旗重劃區","礁溪","音樂會","family",1,0,"免費","Jeffery C、KAXA、BCRUSH、SATURNDAY、ELL&s、黃瑋昕同台；與縣府晚會重疊，二選一。",HS],
+["dongshan",["2026-12-19"],"19:00–19:30",19,19.5,"冬山聖誕燈車遊行","冬山鄉主要市區","冬山","聖誕節慶","family",1,0,"免費沿途欣賞","「愛在聖誕愛在宜蘭」燈車巡迴十二鄉鎮，路線以主辦粉專為準。",YG],
+["fb-sax",["2026-12-19"],"19:30 開演（結束以主辦公告為準）",19.5,21,"豐澤薩克斯風樂團「豐迷蘭陽」2026 年度音樂會","宜蘭演藝廳","宜蘭市","音樂會","none",0,1,"票價與售票方式貼文未確認・請查售票資訊","曲目含 Disney On Parade、神鬼奇航、獅子王等。請先查售票資訊，不要直接前往碰運氣。","https://www.facebook.com/sun.zi.yi.39958/posts/pfbid0fSthUwWouyTWVBxjCVSYDPsqhC9HnK26HeCdThcxGoAtCyhnVUbG1inP8gFYoW8l"],
+["erjie",["2026-12-19","2026-12-20"],"活動期 12/19–12/23，時段依廟方公告",0,0,"二結王公文化節（240週年）","五結鄉二結王公廟","五結","文化祭典","none",0,0,"依活動規定","王公生慶典；抓童乩、跳過火在 12/23。",GL]
+].map(a=>({id:a[0],dates:a[1],time:a[2],start:a[3],end:a[4],name:a[5],place:a[6],area:a[7],type:a[8],kid:a[9],free:!!a[10],fb:!!a[11],fee:a[12],desc:a[13],src:a[14]}));
+const OCC=[];EV.forEach(e=>e.dates.forEach(d=>OCC.push({...e,date:d,uid:d+"|"+e.id})));
+OCC.sort((a,b)=>a.date.localeCompare(b.date)||((a.start||99)-(b.start||99)));
+// 每日常駐活動
+const PX="https://www.px-sunmake.org.tw/tidings/336";
+function chuanyiFee(d){return ["2026-12-18","2026-12-25","2026-12-26","2026-12-27"].includes(d)?"縣民持證免費入園（一般全票 150 元）":"入園一般全票 150 元・未滿 6 歲或 115 公分以下免費"}
+function baseDaily(d){
+const dt=new Date(d+"T12:00:00"),wd=dt.getDay(),fee=chuanyiFee(d),out=[];
+const add=(time,start,name,place,type,kid,fee2,desc,src,free)=>out.push({date:d,time,start,name,place,type,kid,fee:fee2,desc,src,free:!!free,fb:false});
+add("每日 10:30、14:00（約45分鐘）",10.5,"駐園大戲《齊天大聖嬉遊記》","宜蘭傳藝園區（五結鄉五濱路二段201號）","親子劇場","core",fee,"跳鼓陣、戲曲身段與高空特技，演到 2027/4/13，雨天改臨水劇場。",PX);
+if(d<="2026-12-31")add(wd>=5||wd===0?"13:00、15:30":"13:00",13,"兒童布袋戲《媽祖虎爺降魔錄》","宜蘭傳藝園區廟埕廣場","親子劇場","core",fee,"五洲勝義閣掌中劇團，演出至 2026-12-31。",PX);
+add("園區 09:00–18:00・投票到 2027/1/3",9,"湯圓選邊站・鹹甜湯圓大亂鬥投票","宜蘭傳藝園區廣孝堂","親子體驗","family",fee+"・展期中","鹹甜湯圓投票，展期中。",PX);
+if(wd!==3)add("09:00–17:00（16:30 停止售票）",9,"蘭陽博物館主題展","蘭陽博物館（頭城鎮青雲路三段750號）","展覽","family","常設展 100 元・特展 80 元・宜蘭縣民常設展免費",d<="2026-12-29"?"《再現漢本》（到 12/29）＋《食物，還有下一站》＋《從街角看見海》，含兒童考古探索廳。":"《食物，還有下一站》（到 2027/3/2）＋《從街角看見海》（到 2027/2/28）。","https://www.lym.gov.tw/ch/audience-service/visit/lym/");
+if(wd!==1){
+add("09:00–17:00（展到 2027/1/10）",9,"《動念如一》吳炫三、吳奇娜父女雙個展","宜蘭美術館（宜蘭市中山路三段1號）","展覽","none","全票 50 元・優待 30 元・縣民免費","展期中，週一休館。","https://www.e-land.gov.tw/News_Content.aspx?n=2720&s=414403");
+add("10:00–18:00",10,"宜蘭文學館","宜蘭文學館（宜蘭市舊城南路縣府二巷19號）","展覽","family","免費參觀","日式建築需脫鞋，週一休館。","https://www.ilccb.gov.tw/cp.aspx?n=11349",1);
+}
+if(wd!==1&&d!=="2026-12-31")add("09:00–12:00、13:00–17:00（展到 2027/3/14）",9,"《虛實交映》日本當代女性藝術展","羅東文化工場2F天空藝廊（羅東鎮純精路一段96號）","展覽","none","免費","草間彌生、蜷川實花、小松美羽等 15 位藝術家，中午休館一小時。","https://www.e-land.gov.tw/News_Content.aspx?n=2769&s=412149&sms=13718",1);
+if(wd!==1&&d!=="2026-12-25"&&d!=="2027-01-01"&&d!=="2026-12-31")add("09:00–17:00",9,"《知州大人李望洋與萬民衣》特展","宜蘭縣史館（宜蘭市縣政北路3號）","展覽","none","免費","全台唯一萬民衣原件，12/12 開展限展約一個月。","https://yihistory.e-land.gov.tw/cp.aspx?n=15051",1);
+if(wd===3)add("17:00–22:00",17,"映像節《追光》戶外燈飾・12公尺聖誕樹","中興文化創意園區（五結鄉中正路二段6之8號）","燈飾","family","戶外欣賞・費用以園區公告為準","有料倉庫週三休館，戶外照常亮燈；南榕廣場裝置到 2027/3/8。","https://www.e-land.gov.tw/News_Content.aspx?n=11419&s=414231");
+else add("有料倉庫 10:00–18:00・戶外 17:00–22:00 亮燈（展到 2027/1/17）",10,"映像節《追光 LIGHT CHASING》光影展","中興文化創意園區（五結鄉中正路二段6之8號）","展覽","family","依展區規定・戶外亮燈欣賞","10 多件國際光影作品，12 公尺聖誕樹亮燈到 2027/1/3。","https://www.e-land.gov.tw/News_Content.aspx?n=11419&s=414231");
+add("17:00–22:00 亮燈・整點音樂燈光秀（展到 2027/2/21）",17,"蘭陽歡樂迎耶誕燈區","宜蘭縣議會紅磚道暨議會門口","燈飾","family","免費","12 公尺纏花聖誕樹、8 公尺歌仔戲聖誕老人與耶誕列車。",YG,1);
+add("17:00–23:00 亮燈（展到 2027/2/21）",17,"四季映湯燈飾・湯圍溝溫泉公園","礁溪湯圍溝溫泉公園","燈飾","family","免費","5.5 公尺泡湯巨人與蘭陽四季光影步道。",YG,1);
+return out;
+}
+const LTN="https://news.ltn.com.tw/news/life/breakingnews/5672693",MK="https://www.twmarket.tw/2026-11-282026-12-27-%e5%ae%9c%e8%98%ad%e7%b8%a3-%e4%b8%ad%e8%88%88%e6%96%87%e5%89%b5%e5%9c%92%e5%8d%80-%e8%88%88%e5%89%b5%e6%9d%91%e5%b8%82%e9%9b%86-%e8%81%96%e8%aa%95%e5%b0%8f%e9%8e%ae/";
+function sp(time,start,name,place,type,kid,fee,desc,src,free){return{time,start,name,place,type,kid,fee,desc,src,free:!!free,fb:false}}
+const SPECIALS={
+"2026-12-17":[sp("18:00–22:00",18,"聖誕燈車遊行・南澳鄉","南澳鄉主要市區","聖誕節慶","family","免費沿途欣賞","燈車繞行十二鄉鎮，路線以主辦粉專為準。",YG,1)],
+"2026-12-18":[sp("17:00–17:30",17,"聖誕燈車遊行・五結鄉","五結鄉主要市區","聖誕節慶","family","免費沿途欣賞","路線以主辦粉專為準。",YG,1),sp("20:00–20:30",20,"聖誕燈車遊行・蘇澳鎮","蘇澳鎮主要市區","聖誕節慶","family","免費沿途欣賞","路線以主辦粉專為準。",YG,1),sp("19:00–21:00",19,"蘭燈之星 2026 新逸交響樂團年度公演","宜蘭演藝廳（宜蘭市中山路二段482號）","音樂會","none","票價 400–1,200 元・OPENTIX 售票","餘票以售票頁為準。","https://s.opentix.life/p/P94ddf773")],
+"2026-12-21":[sp("17:30–18:00",17.5,"聖誕燈車遊行・三星鄉","三星鄉主要市區","聖誕節慶","family","免費沿途欣賞","路線以主辦粉專為準。",YG,1),sp("18:30–19:00",18.5,"聖誕燈車遊行・大同鄉","大同鄉主要市區","聖誕節慶","family","免費沿途欣賞","路線以主辦粉專為準。",YG,1),sp("時段依廟方公告・12/19–12/23",99,"二結王公文化節（240週年）","五結鄉二結王公廟（舊街一路80號）","文化祭典","none","依活動規定","成年禮、歌仔戲、北管、草仔粿體驗，12/23 過火。",LTN)],
+"2026-12-22":[sp("時段依廟方公告・深夜祝壽",99,"二結王公文化節（240週年）","五結鄉二結王公廟（舊街一路80號）","文化祭典","none","依活動規定","隔天抓童乩、跳過火。",LTN)],
+"2026-12-23":[sp("08:00 起火・15:00 神轎集結・15:30 開始過火",8,"二結王公生・抓童乩與跳過火","五結鄉二結王公廟廟埕（舊街一路80號）","文化祭典","none","觀禮費用廟方未公告・請洽廟方","百餘尊神像過炭火，建議中午前抵達。",LTN),sp("18:40 公正國小集合・19:00 出發",18.67,"羅東聖誕燈車遊行","羅東鎮公正國小出發・繞行鎮內主要道路","聖誕節慶","family","免費沿途欣賞","縣府公告 18:30–22:00。","https://www.facebook.com/LoveinYilan/posts/pfbid02XKcTB52u66yhYrVq5cZ9C6NLm9fHtzQeMJrftVuVh77nPtcHHuKd3kTrpsiw1AFfl")],
+"2026-12-25":[sp("10:00–18:00",10,"興創村市集・聖誕小鎮","中興文化創意園區光合屋、戲棚下","市集","family","園區免費入場","連假最後一檔 12/25–12/27。",MK,1),sp("13:00–20:00",13,"新動耶誕市集・宜蘭站前場","宜蘭站前丟丟噹森林廣場","市集","family","入場費用以主辦公告為準","12/25–12/26。","https://jstmarket.tw/news/monthly-markets-202612")],
+"2026-12-26":[sp("10:00–18:00",10,"興創村市集・聖誕小鎮","中興文化創意園區光合屋、戲棚下","市集","family","園區免費入場","",MK,1),sp("13:00–20:00",13,"新動耶誕市集・宜蘭站前場","宜蘭站前丟丟噹森林廣場","市集","family","入場費用以主辦公告為準","最後一天。","https://jstmarket.tw/news/monthly-markets-202612"),sp("14:30、15:30 兩場",14.5,"台灣戲劇館週末劇場《草橋結拜》","台灣戲劇館暫駐場所（宜蘭市中山路三段1號）","親子劇場","family","免費・免報名","歌仔戲傳習班梁山伯與祝英台折子戲，可學唱腔身段，年度最後一場。","https://www.e-land.gov.tw/News_Content.aspx?n=2721&s=402177",1)],
+"2026-12-27":[sp("10:00–18:00",10,"興創村市集・聖誕小鎮","中興文化創意園區光合屋、戲棚下","市集","family","園區免費入場","最後一天。",MK,1),sp("10:00–11:00",10,"假日故事劇場《彩虹豬》等故事","宜蘭縣文化中心（宜蘭市復興路二段101號）","親子劇場","core","免費・免報名","醜小鴨故事劇團五則故事。","https://www.wekengo.tw/event/3rfeWp/cai-hong-zhu-yin-e-wo-yong-yuan-yong-yuan-ai-ni-wo-cai-bu-ya",1),sp("10:00–11:00",10,"假日故事劇場：手指謠、我的蔬菜寶寶","羅東鎮立圖書館科永館（羅東鎮純精路一段88號）","親子劇場","core","免費・免報名","","https://www.wekengo.tw/event/sq2j8j/shou-zhi-yao-wo-de-shu-cai-bao-bao-xiao-xi-que-he-yan-shi-sh",1),sp("10:30、15:00 兩場（約60分鐘）",10.5,"米特動物樂園《Do Re Mi 喜咧兜？》","宜蘭演藝廳（宜蘭市中山路二段482號）","親子劇場","core","票價 600–2,000 元・OPENTIX","建議 2–10 歲。","https://www.opentix.life/event/2083124898860347393")],
+"2026-12-31":[sp("19:00 起・180秒高空煙火・免費接駁 18:00–01:00",19,"宜蘭市跨年晚會「璀璨蘭城 幸福宜市」","宜蘭運動公園（宜蘭市中山路一段755號）","音樂會","family","戶外晚會・費用以主辦公告為準","魏如萱、丁噹領銜 15 組，李雅英跨界開唱，美食市集，接駁串聯後火車站／轉運站／運動公園。","https://udn.com/news/story/7328/9943493"),sp("21:00–隔日 00:20・逾 2,500 發高空煙火",21,"羅東跨年晚會「NEW LOOK 2027」","羅東中山公園","音樂會","family","戶外晚會・費用以主辦公告為準","韓星張睿恩領銜 8 組，周邊交管。","https://news.ltn.com.tw/news/life/breakingnews/5674750")],
+"2027-01-01":[sp("03:00 開園・日出約 06:30–06:50",3,"太平山元旦迎曙光・凌晨3點開園","太平山國家森林遊樂區（大同鄉）","戶外活動","family","入園門票依園區規定・贈 2027 新年紀念編號書籤","7 處觀日點；翠峰景觀道路 03:00–09:00 單向管制，去程 06:30 後禁止進入。","https://tps.forest.gov.tw/TPSWeb/wSite/lp?ctNode=251"),sp("清晨舉行・詳細時間待縣府公布",6,"壯圍沙丘迎龜山朝日音樂會與淨灘","壯圍沙丘遊客中心後方海邊","音樂會","family","費用與報名待縣府公布","取代往年升旗健行，在地樂團＋淨灘，出發前再確認。","https://news.ltn.com.tw/news/life/breakingnews/5674629"),sp("時間以園區公告為準（市集整理列 1/1–1/3）",99,"興創村市集・聖誕小鎮元旦加開場","中興文化創意園區","市集","family","費用需確認・以主辦公告為準","","https://happenhere.tw/yilan/markets/")],
+"2027-01-02":[sp("時間以園區公告為準",99,"興創村市集・聖誕小鎮元旦加開場","中興文化創意園區","市集","family","費用需確認・以主辦公告為準","","https://happenhere.tw/yilan/markets/")],
+"2027-01-03":[sp("時間以園區公告為準",99,"興創村市集・聖誕小鎮元旦加開場","中興文化創意園區","市集","family","費用需確認・以主辦公告為準","最後一天；同日聖誕樹亮燈與傳藝湯圓投票最後一天。","https://happenhere.tw/yilan/markets/"),sp("14:30–16:00",14.5,"宜蘭搖擺到紐約！蘭燈爵士團新年音樂會","宜蘭演藝廳（宜蘭市中山路二段482號）","音樂會","none","票價 300–1,200 元・OPENTIX","嘉賓黃瑞豐、Aubrey Johnson，建議 8 歲以上。","https://www.opentix.life/event/2117445150397403136")]
+};
+const HOLIDAYS={"2026-12-25":"行憲紀念日","2027-01-01":"開國紀念日","2027-02-04":"春節","2027-02-05":"春節","2027-02-06":"春節","2027-02-07":"春節","2027-02-08":"春節","2027-02-09":"春節","2027-02-10":"春節","2027-02-28":"和平紀念日","2027-03-01":"和平紀念日補假","2027-04-04":"兒童節","2027-04-05":"清明節","2027-04-06":"補假","2027-04-30":"勞動節補假","2027-05-01":"勞動節","2027-06-09":"端午節","2027-09-15":"中秋節","2027-09-28":"教師節","2027-10-10":"國慶日","2027-10-11":"國慶補假","2027-10-25":"光復節","2027-12-24":"行憲紀念日補假","2027-12-25":"行憲紀念日","2027-12-31":"開國紀念日補假"};
+function dayEvents(d){
+if(d==="2026-12-19"||d==="2026-12-20")return OCC.filter(o=>o.date===d);
+if(d<"2026-12-17"||d>"2027-01-03")return null;
+const list=[...baseDaily(d),...(SPECIALS[d]||[]).map(s=>({...s,date:d}))];
+list.sort((a,b)=>(a.start||99)-(b.start||99));return list;
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function badges(e){return `<span class="badge type">${esc(e.type)}</span>`+(e.kid==="core"?'<span class="badge kid">親子首選</span>':e.kid==="family"?'<span class="badge kid">親子友善</span>':"")+(e.free?'<span class="badge free">免費</span>':"")+(e.fb?'<span class="badge fb">Facebook 新增</span>':"")}
+function card(e){return `<article class="card ${e.kid==="core"?"core":""}">${badges(e)}<h3>${esc(e.name)}</h3><p class="meta">🕐 ${esc(e.time)}<br>📍 ${esc(e.place)}<br>💰 ${esc(e.fee)}${e.desc?`<br>${esc(e.desc)}`:""}<br><a href="${esc(e.src)}" target="_blank" rel="noopener">來源連結</a></p></article>`}
+// 統計
+const sat=OCC.filter(o=>o.date==="2026-12-19").length;
+document.getElementById("stats").innerHTML=[[OCC.length,"精選場次・12/19、20",""],[OCC.filter(o=>o.kid==="core").length,"親子首選場次","o"],[OCC.filter(o=>o.free).length,"免費場次",""],[sat,"週六 12/19 場次","o"]].map(s=>`<div class="stat ${s[2]}"><b>${s[0]}</b>${s[1]}</div>`).join("");
+// 行事曆
+let calY=2026,calM=11,sel="2026-12-19";
+const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function renderCal(){
+document.getElementById("calTitle").textContent=`${calY} 年 ${calM+1} 月`;
+const first=new Date(calY,calM,1),days=new Date(calY,calM+1,0).getDate(),today=fmt(new Date());
+let h=["日","一","二","三","四","五","六"].map(x=>`<div class="dow">${x}</div>`).join("");
+for(let i=0;i<first.getDay();i++)h+="<div></div>";
+for(let n=1;n<=days;n++){const d=fmt(new Date(calY,calM,n)),wd=new Date(calY,calM,n).getDay(),ev=dayEvents(d);
+const kid=ev&&ev.some(e=>e.kid!=="none"),other=ev&&ev.some(e=>e.kid==="none");
+h+=`<div class="day ${wd===0||wd===6||HOLIDAYS[d]?"red":""} ${d===sel?"sel":""} ${d===today?"today":""}" data-d="${d}"><span class="n">${n}</span>${ev?`<span class="cnt">${ev.length}</span>`:""}${HOLIDAYS[d]?`<div class="hol">${HOLIDAYS[d]}</div>`:""}<div class="dots">${kid?'<span class="dot o"></span>':""}${other?'<span class="dot g"></span>':""}</div></div>`;}
+document.getElementById("cal").innerHTML=h;
+document.querySelectorAll(".day").forEach(el=>el.onclick=()=>{sel=el.dataset.d;renderCal();renderDay();});
+}
+function renderDay(){
+const ev=dayEvents(sel),dt=new Date(sel+"T12:00:00");
+const label=`${sel}（${"日一二三四五六"[dt.getDay()]}）${HOLIDAYS[sel]?"・"+HOLIDAYS[sel]:""}`;
+if(!ev){document.getElementById("dayTitle").textContent=label;document.getElementById("dayList").innerHTML=`<div class="card">這天目前沒有收錄活動（收錄範圍 2026-12-17 至 2027-01-03，每 2 天往後滾動更新）。<br><br><button onclick="jumpNearest()">跳到最近收錄日期</button></div>`;return;}
+document.getElementById("dayTitle").textContent=`${label}・共 ${ev.length} 場（親子首選 ${ev.filter(e=>e.kid==="core").length} 場）`;
+document.getElementById("dayList").innerHTML=ev.map(card).join("");
+}
+function jumpNearest(){sel=sel<"2026-12-17"?"2026-12-17":"2027-01-03";const p=sel.split("-");calY=+p[0];calM=+p[1]-1;renderCal();renderDay();}
+document.getElementById("prevM").onclick=()=>{if(calY===2026&&calM===11)return;calM--;if(calM<0){calM=11;calY--;}renderCal();};
+document.getElementById("nextM").onclick=()=>{if(calY===2027&&calM===11)return;calM++;if(calM>11){calM=0;calY++;}renderCal();};
+document.getElementById("goSat").onclick=()=>{sel="2026-12-19";calY=2026;calM=11;renderCal();renderDay();};
+renderCal();renderDay();
+// 時間軸
+function renderTL(d){
+document.getElementById("timeline").innerHTML=OCC.filter(o=>o.date===d&&o.start>0).map(o=>{
+const l=Math.max(0,(o.start-9)/14*100),w=Math.max(3,(Math.min(o.end,23)-o.start)/14*100);
+return `<div class="tl-row"><span>${esc(o.name.split("：")[0].slice(0,12))}</span><div class="tl-track"><div class="tl-bar ${o.kid}" style="left:${l}%;width:${w}%"></div></div></div>`;}).join("");
+}
+document.querySelectorAll(".tlbtn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tlbtn").forEach(x=>x.classList.remove("on"));b.classList.add("on");renderTL(b.dataset.d);});
+renderTL("2026-12-19");
+// 親子專區（9 項 core，依週六優先+開始時間）
+const kidIds=["chuanyi","baby","qitian","fuli","budaixi","fb-cookie","tangyuan","lit","fb-globalart"];
+document.getElementById("kids").innerHTML=kidIds.map(id=>card(EV.find(e=>e.id===id))).join("");
+// 精選清單篩選
+const FILTERS=[["all","全部"],["kid","親子"],["free","免費"],["fb","Facebook 新增"],["2026-12-19","週六 12/19"],["2026-12-20","週日 12/20"]];
+let curF="all";
+function renderFeatured(){
+document.getElementById("filters").innerHTML=FILTERS.map(f=>`<button data-f="${f[0]}" class="${curF===f[0]?"on":""}">${f[1]}</button>`).join(" ");
+document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{curF=b.dataset.f;renderFeatured();});
+const list=OCC.filter(o=>curF==="all"||(curF==="kid"&&o.kid!=="none")||(curF==="free"&&o.free)||(curF==="fb"&&o.fb)||o.date===curF);
+document.getElementById("featured").innerHTML=list.length?["2026-12-19","2026-12-20"].map(d=>{
+const g=list.filter(o=>o.date===d);if(!g.length)return"";
+return `<h3>${d==="2026-12-19"?"12/19（六）":"12/20（日）"}・${g.length} 場</h3>`+g.map(card).join("");}).join(""):'<div class="card">這個篩選下沒有活動，換一個看看。</div>';
+}
+renderFeatured();
+// 勾選複製
+const HOT=["2026-12-19|fuli","2026-12-19|tangyuan","2026-12-19|chuanyi","2026-12-19|town","2026-12-19|concert-sat","2026-12-20|county-xmas","2026-12-20|concert-sun","2026-12-20|yilan-lights"];
+let checked=new Set(HOT);
+const PRESETS=[["熱門推薦",()=>new Set(HOT)],["親子首選",()=>new Set(OCC.filter(o=>o.kid==="core").map(o=>o.uid))],["全部免費",()=>new Set(OCC.filter(o=>o.free).map(o=>o.uid))],["Facebook 新增",()=>new Set(OCC.filter(o=>o.fb).map(o=>o.uid))],["全選",()=>new Set(OCC.map(o=>o.uid))],["清除",()=>new Set()]];
+function renderChecks(){
+document.getElementById("presets").innerHTML=PRESETS.map((p,i)=>`<button data-p="${i}">${p[0]}</button>`).join(" ");
+document.querySelectorAll("#presets button").forEach(b=>b.onclick=()=>{checked=PRESETS[+b.dataset.p][1]();renderChecks();});
+document.getElementById("checks").innerHTML=["2026-12-19","2026-12-20"].map(d=>`<h3>${d==="2026-12-19"?"12/19（六）":"12/20（日）"}</h3>`+OCC.filter(o=>o.date===d).map(o=>`<label class="chk"><input type="checkbox" data-uid="${o.uid}" ${checked.has(o.uid)?"checked":""}><span><b>${esc(o.name)}</b><br><span class="meta">${esc(o.time)}｜${esc(o.place)}</span></span></label>`).join("")).join("");
+document.querySelectorAll("#checks input").forEach(c=>c.onchange=()=>{c.checked?checked.add(c.dataset.uid):checked.delete(c.dataset.uid);renderPreview();});
+renderPreview();
+}
+function renderPreview(){
+const sel2=OCC.filter(o=>checked.has(o.uid));
+document.getElementById("chkCount").textContent=`已勾選 ${sel2.length} 場`;
+let t="\n☔ 雨天提醒："+RAIN+"\n\n我挑了這幾場：";
+["2026-12-19","2026-12-20"].forEach(d=>{const g=sel2.filter(o=>o.date===d);if(!g.length)return;
+t+=`\n\n■ ${d==="2026-12-19"?"12/19（六）":"12/20（日）"}`;
+g.forEach(o=>{t+=`\n・${o.name}\n　${o.time}｜${o.place}\n　費用：${o.fee}${o.kid==="core"?"（親子首選）":o.kid==="family"?"（親子友善）":""}${o.free?"（免費）":""}`;});});
+t+="\n\n完整行事曆、親子專區和圖表在這裡，點開不用登入：\n"+PAGE_URL;
+document.getElementById("preview").value=t;
+}
+document.getElementById("copyBtn").onclick=async e=>{
+try{await navigator.clipboard.writeText(document.getElementById("preview").value);e.target.textContent="已複製，貼上就能分享";}
+catch(_){e.target.textContent="複製失敗，請長按上方文字選取";}
+setTimeout(()=>e.target.textContent="複製勾選重點",2600);};
+renderChecks();
+// 圖表
+function bars(title,rows,max){return `<div class="card"><h3>${title}</h3>`+rows.map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="bar"><i class="${r[2]||""}" style="width:${Math.round(r[1]/max*100)}%"></i></div><b>${r[1]}</b></div>`).join("")+"</div>"}
+const slot=(a,b)=>OCC.filter(o=>o.start>0&&o.start<b&&(o.end||o.start)>a).length;
+const byArea={},byType={};OCC.forEach(o=>{byArea[o.area]=(byArea[o.area]||0)+1;byType[o.type]=(byType[o.type]||0)+1;});
+const core=OCC.filter(o=>o.kid==="core").length,fam=OCC.filter(o=>o.kid==="family").length,none=OCC.filter(o=>o.kid==="none").length;
+document.getElementById("charts").innerHTML=
+bars("各時段有多熱鬧（兩天合計該時段進行中場次）",[["上午 9–12",slot(9,12)],["下午 12–17",slot(12,17)],["傍晚 17–19",slot(17,19)],["夜晚 19–23",slot(19,23)]],16)+
+bars(`親子活動占多少（親子相關 ${Math.round((core+fam)/OCC.length*100)}%）`,[["親子首選",core,"o"],["親子友善",fam,"o"],["一般活動",none]],13)+
+bars("活動集中在哪裡",Object.entries(byArea).sort((a,b)=>b[1]-a[1]),16)+
+bars("活動類型分布",Object.entries(byType).sort((a,b)=>b[1]-a[1]),7);
+// 來源
+const SRC=[["宜蘭縣政府・蘭陽歡樂迎耶誕",YG],["經濟日報・縣府聖誕晚會","https://money.udn.com/money/story/122328/9917946"],["冬戀蘭陽溫泉季",HS],["ETtoday・傳藝縣民日",ET],["聯合新聞網・湯圓活動","https://travel.udn.com/travel/story/7210/9917733"],["週末活動整理",GL],["本週活動整理",LG],["小寶貝聽故事","https://www.wekengo.tw/event/n17aqf/xiao-bao-bei-ting-gu-shi-ying-you-er-gu-shi"],["宜蘭傳藝園區官網",PX],["映像節《追光》","https://www.e-land.gov.tw/News_Content.aspx?n=11419&s=414231"],["蘭陽博物館","https://www.lym.gov.tw/ch/audience-service/visit/lym/"],["宜蘭美術館雙展","https://www.e-land.gov.tw/News_Content.aspx?n=2720&s=414403"],["宜蘭縣史館","https://yihistory.e-land.gov.tw/cp.aspx?n=15051"],["二結王公過火（自由時報）",LTN],["宜蘭跨年晚會（聯合新聞網）","https://udn.com/news/story/7328/9943493"],["羅東跨年晚會（自由時報）","https://news.ltn.com.tw/news/life/breakingnews/5674750"],["壯圍迎朝日（自由時報）","https://news.ltn.com.tw/news/life/breakingnews/5674629"],["太平山迎曙光","https://tps.forest.gov.tw/TPSWeb/wSite/lp?ctNode=251"],["紅字假日參考","https://govmeow.com.tw:443/calendar/"]];
+document.getElementById("sources").innerHTML=SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join("");
+</script></body></html>
