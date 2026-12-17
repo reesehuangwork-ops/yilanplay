@@ -1235,5 +1235,34 @@ enhanceAll(document);
 new MutationObserver(function(){enhanceAll(document)}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<script>
+/* GA 事件追蹤：活動來源點擊、複製分享、勾選、行事曆日期 */
+(function(){
+function track(name,params){ if(typeof gtag==='function'){ gtag('event',name,params||{}); } }
+function activityName(el){
+  var card=el.closest('article,.ev,.cal-ev,.card');
+  if(card){ var h=card.querySelector('h3,h4'); if(h) return h.textContent.trim().slice(0,100); }
+  return (el.textContent||'').trim().slice(0,100);
+}
+document.addEventListener('click',function(ev){
+  var a=ev.target.closest?ev.target.closest('a.src'):null;
+  if(a){ track('activity_click',{activity_name:activityName(a),link_url:a.href}); return; }
+  if(ev.target.closest && ev.target.closest('#copyBtn')){
+    var checked=document.querySelectorAll('#shareList input:checked');
+    var names=[]; checked.forEach(function(cb){ var lab=cb.closest('label'); if(lab) names.push(lab.textContent.trim().slice(0,60)); });
+    track('copy_share',{checked_count:checked.length,activities:names.join('｜').slice(0,500)});
+    return;
+  }
+  var d=ev.target.closest?ev.target.closest('[data-date]'):null;
+  if(d){ track('calendar_date',{date:d.getAttribute('data-date')}); }
+});
+document.addEventListener('change',function(ev){
+  if(ev.target.matches && ev.target.matches('#shareList input[type="checkbox"]')){
+    var lab=ev.target.closest('label');
+    track('share_select',{activity_name:lab?lab.textContent.trim().slice(0,100):'',checked:ev.target.checked});
+  }
+});
+})();
+</script>
 </body>
 </html>
