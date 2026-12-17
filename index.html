@@ -255,6 +255,20 @@ color:var(--ink);font:inherit;text-align:center}
 body{background:#fff}
 .card,.ev,.stat{box-shadow:none}
 }
+
+/* mobile collapsible activity cards */
+.ev-more{display:contents}
+.ev-toggle{display:none}
+@media (max-width:720px){
+.ev-toggle{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:4px;
+border:2px solid var(--teal);border-radius:999px;background:var(--surface);color:var(--teal);font-weight:900;font-size:.95rem}
+.pick .ev-toggle{border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.14);color:#fff}
+.collapsible .ev-more{display:none}
+.collapsible.expanded .ev-more{display:flex;flex-direction:column;gap:6px}
+.collapsible.expanded .ev-toggle{background:var(--teal);color:#fff}
+.pick.expanded .ev-toggle{background:rgba(255,255,255,.92);color:var(--night)}
+}
+@media print{.ev-more{display:contents!important}.ev-toggle{display:none!important}}
 </style>
 </head>
 <body>
@@ -1148,6 +1162,75 @@ try{document.execCommand("copy");done()}
 catch(e){btn.textContent="複製失敗，請長按上方文字選取"}
 }
 });
+</script>
+
+<script>
+/* 手機版活動卡收合：點按展開介紹，桌面版維持全部展開 */
+(function(){
+var seq=0;
+function detailNodes(card){
+  var kids=Array.prototype.slice.call(card.children);
+  if(card.classList.contains('ev')){
+    return kids.filter(function(el){return el.tagName==='P'||el.classList.contains('note')||el.classList.contains('src')});
+  }
+  if(card.classList.contains('cal-ev')){
+    var seenPlace=false;
+    return kids.filter(function(el){
+      if(el.classList.contains('m')&&!seenPlace){seenPlace=true;return false}
+      return el.classList.contains('m')||el.classList.contains('fee')||el.classList.contains('src');
+    });
+  }
+  if(card.classList.contains('pick')){
+    return kids.filter(function(el){return el.tagName==='P'});
+  }
+  return [];
+}
+function anchorFor(card){
+  return card.querySelector(':scope > .meta')||card.querySelector(':scope > .badges')||card.querySelector(':scope > h3')||card.lastElementChild;
+}
+function enhance(card){
+  if(card.dataset.collapsible)return;
+  var details=detailNodes(card);
+  if(!details.length)return;
+  card.dataset.collapsible='1';
+  card.classList.add('collapsible');
+  var more=document.createElement('div');
+  more.className='ev-more';
+  more.id='ev-more-'+(++seq);
+  var anchor=anchorFor(card);
+  if(anchor&&anchor.nextSibling)card.insertBefore(more,anchor.nextSibling);else card.appendChild(more);
+  details.forEach(function(el){more.appendChild(el)});
+  var btn=document.createElement('button');
+  btn.type='button';
+  btn.className='ev-toggle';
+  btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('aria-controls',more.id);
+  btn.innerHTML='看介紹 <span aria-hidden="true">▾</span>';
+  card.appendChild(btn);
+}
+function enhanceAll(root){
+  (root||document).querySelectorAll('.ev,.cal-ev,.pick').forEach(enhance);
+}
+function toggle(card){
+  var open=card.classList.toggle('expanded');
+  var btn=card.querySelector(':scope > .ev-toggle');
+  if(btn){
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.innerHTML=open?'收合介紹 <span aria-hidden="true">▴</span>':'看介紹 <span aria-hidden="true">▾</span>';
+  }
+}
+document.addEventListener('click',function(ev){
+  if(!window.matchMedia('(max-width:720px)').matches)return;
+  if(ev.target.closest('a,input,label,textarea,select'))return;
+  var btn=ev.target.closest('.ev-toggle');
+  var card=ev.target.closest('.collapsible');
+  if(!card)return;
+  if(btn&&btn.parentElement!==card)return;
+  toggle(card);
+});
+enhanceAll(document);
+new MutationObserver(function(){enhanceAll(document)}).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
