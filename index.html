@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="宜蘭去哪玩(活動彙整板)：行事曆收錄2026年12月17日至2027年1月3日每日活動；本週末、假日活動清單收錄12月19日（六）、20日（日），當週若有紅字放假日一併列入（本週無紅字放假日），含溫泉季、聖誕市集、傳藝縣民日與親子專區，可勾選複製週末、假日重點分享給朋友。">
+<meta name="description" content="宜蘭去哪玩(活動彙整板)：行事曆收錄2026年12月17日至2027年1月3日每日活動；週末精選12月19日（六）、20日（日），含溫泉季、聖誕市集、傳藝縣民日與親子專區，可勾選複製週末、假日重點分享給朋友。">
 <link rel="canonical" href="https://yilanplay.tw/">
 <meta property="og:url" content="https://yilanplay.tw/">
 <meta property="og:title" content="宜蘭去哪玩(活動彙整板)">
@@ -362,21 +362,6 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 <div class="kids-grid" id="kidsGrid"></div>
 </section>
 
-<section aria-labelledby="h-all">
-<h2 id="h-all">本週末、假日活動清單</h2>
-<p class="lead">列本週 <strong>12/19（六）、12/20（日）</strong>活動，依日期分組、組內依時間排序；<strong>當週若有紅字放假日，當天活動一併列入</strong>（本週 12/14–12/20 無紅字放假日，下週 12/25 行憲紀念日在行事曆點當天看）。點下面按鈕篩選；每張卡都有時間、地點、費用和來源連結。</p>
-<div class="filters" role="group" aria-label="活動篩選">
-<button type="button" data-filter="all" aria-pressed="true">全部</button>
-<button type="button" data-filter="kids" aria-pressed="false">親子</button>
-<button type="button" data-filter="free" aria-pressed="false">免費</button>
-<button type="button" data-filter="fb" aria-pressed="false">Facebook 新增</button>
-<button type="button" data-filter="sat" aria-pressed="false">週六 12/19</button>
-<button type="button" data-filter="sun" aria-pressed="false">週日 12/20</button>
-</div>
-<div id="allGrid"></div>
-<p class="empty" id="emptyMsg">這個篩選下沒有活動，換一個看看。</p>
-</section>
-
 <section aria-labelledby="h-routes">
 <h2 id="h-routes">這樣排最順</h2>
 <p class="lead">兩條一日路線，白天親子、市集，晚上燈飾或音樂會，不用來回跑。</p>
@@ -695,41 +680,6 @@ var kidsEvents=EVENTS.filter(function(e){return e.kids==="core"})
 .sort(function(a,b){return (a.days[0]===b.days[0]?0:(a.days[0]==="sat"?-1:1))||((a.start||99)-(b.start||99))});
 document.getElementById("kidsGrid").innerHTML=kidsEvents.map(function(e){return cardHtml(e)}).join("");
 
-/* featured list = this week's Sat + Sun, plus a red-letter holiday only if
-it falls in the same Mon-Sun week; FEATURED_OCC is built after the
-calendar data below, then renderAll("all") is called there.
-Rolling updates: move FEATURED_DATES to the coming Sat/Sun and add that
-same week's holiday if any (never a later week's holiday). */
-function renderAll(filter){
-var total=0;
-var html=FEATURED_DATES.map(function(g){
-var items=FEATURED_OCC.filter(function(o){
-if(o.dateKey!==g.key)return false;
-if(filter==="all")return true;
-if(filter==="kids")return o.ev.kids!=="none";
-if(filter==="free")return o.ev.free;
-if(filter==="fb")return!!o.ev.fb;
-if(filter==="sat")return o.dateKey===FEATURED_DATES[0].key;
-if(filter==="sun")return o.dateKey===FEATURED_DATES[1].key;
-if(filter==="holiday")return o.holiday;
-return true;
-});
-total+=items.length;
-if(!items.length)return "";
-return '<h3 class="date-group'+(g.holiday?' holiday':'')+'">'+g.label+
-(g.holiday?'・'+g.name+'放假':'')+'<span class="cnt">'+items.length+' 場</span></h3>'+
-'<div class="grid">'+items.map(function(o){return cardHtml(o.ev,o)}).join("")+'</div>';
-}).join("");
-document.getElementById("allGrid").innerHTML=html;
-document.getElementById("emptyMsg").style.display=total?"none":"block";
-}
-document.querySelectorAll(".filters button").forEach(function(btn){
-btn.addEventListener("click",function(){
-document.querySelectorAll(".filters button").forEach(function(b){b.setAttribute("aria-pressed","false")});
-btn.setAttribute("aria-pressed","true");
-renderAll(btn.getAttribute("data-filter"));
-});
-});
 
 /* calendar: click a date, list that day's collected events.
    Rolling updates: change EVENT_DATES together with EVENTS; extend HOLIDAYS
@@ -965,7 +915,6 @@ document.getElementById("stats").innerHTML=
 '<div class="stat"><b>'+ff+'</b><span>免費場次</span></div>'+
 '<div class="stat"><b>'+fh+'</b><span>週六 12/19 場次</span></div>';
 })();
-renderAll("all");
 var calEventKeys=Object.keys(calByDate).sort();
 var calToday=new Date();calToday.setHours(0,0,0,0);
 var calTodayKey=dateKey(calToday.getFullYear(),calToday.getMonth()+1,calToday.getDate());
