@@ -223,6 +223,7 @@ color:var(--ink);font:inherit;text-align:center}
 .cal-day{margin-top:22px}
 .cal-day h3{margin:0 0 2px;font-size:1.2rem;font-weight:900}
 .cal-day .sub{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+.cal-area{margin:20px 0 10px;font-size:1.05rem;font-weight:900;color:var(--teal);border-left:5px solid var(--orange);padding-left:10px}
 .cal-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cal-ev{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}
 .cal-ev.is-kids{border:2px solid var(--orange)}
@@ -1027,9 +1028,13 @@ selectCalDate(this.getAttribute("data-date"));
 return;
 }
 var kidsCount=list.filter(function(e){return e.kids==="core"}).length;
+var AREA_ORDER=["頭城","礁溪","宜蘭市","壯圍","員山","五結","羅東","冬山","三星","蘇澳","南澳","大同"];
+var areas=[];list.forEach(function(e){var a=e.area||"其他";if(areas.indexOf(a)<0)areas.push(a)});
+areas.sort(function(a,b){var ia=AREA_ORDER.indexOf(a),ib=AREA_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
+var grouped=areas.map(function(a){var items=list.filter(function(e){return (e.area||"其他")===a});
+return '<h4 class="cal-area">'+a+'（'+items.length+' 場）</h4><div class="cal-list">'+items.map(calEvHtml).join("")+'</div>'}).join("");
 box.innerHTML='<h3>'+title+'・共 '+list.length+' 場</h3>'+
-'<p class="sub">依開始時間排序'+(kidsCount?'，其中親子首選 '+kidsCount+' 場（橘框）':'')+'；出發前請再確認主辦單位公告。</p>'+
-'<div class="cal-list">'+list.map(calEvHtml).join("")+'</div>';
+'<p class="sub">依區域分組，組內依開始時間排序'+(kidsCount?'，其中親子首選 '+kidsCount+' 場（橘框）':'')+'；出發前請再確認主辦單位公告。</p>'+grouped;
 }
 function selectCalDate(k){
 calSelected=k;
