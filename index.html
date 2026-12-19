@@ -223,6 +223,7 @@ color:var(--ink);font:inherit;text-align:center}
 .cal-day{margin-top:22px}
 .cal-day h3{margin:0 0 2px;font-size:1.2rem;font-weight:900}
 .cal-day .sub{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+.share-area{margin:14px 0 6px;font-weight:900;color:var(--teal)}
 .cal-area{margin:20px 0 10px;font-size:1.05rem;font-weight:900;color:var(--teal);border-left:5px solid var(--orange);padding-left:10px}
 .cal-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cal-ev{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}
@@ -399,7 +400,7 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 
 <section aria-labelledby="h-copy">
 <h2 id="h-copy">複製週末、假日重點，分享給朋友</h2>
-<p class="lead">勾選清單包含本週 12/19（六）、12/20（日）活動，依日期分組勾選；當週若有紅字放假日，當天活動也會一併列入勾選（本週無紅字放假日）。複製時只會帶你勾的場次，依日期分段列出，再加上雨天提醒和這個頁面的網址，貼到 LINE 或社群就能傳。</p>
+<p class="lead">勾選清單包含本週 12/19（六）、12/20（日）活動，依日期、區域分組勾選；當週若有紅字放假日，當天活動也會一併列入勾選（本週無紅字放假日）。複製時只會帶你勾的場次，依日期、區域分段列出，再加上雨天提醒和這個頁面的網址，貼到 LINE 或社群就能傳。</p>
 <div class="card">
 <div class="share-head">
 <p>已勾選 <span class="share-count" id="shareCount">0</span> 項活動</p>
@@ -1064,13 +1065,18 @@ var PAGE_URL="https://yilanplay.tw/";
 var HOT_UIDS=["2026-12-19|fuli","2026-12-19|tangyuan","2026-12-19|chuanyi","2026-12-19|town",
 "2026-12-19|concert-sat","2026-12-20|county-xmas","2026-12-20|concert-sun","2026-12-20|yilan-lights"];
 var shareOcc=FEATURED_OCC;
+var AREA_ORDER=["頭城","礁溪","宜蘭市","壯圍","員山","五結","羅東","冬山","三星","蘇澳","南澳","大同"];
+function areasOf(items){var a=[];items.forEach(function(o){var x=o.ev.area||"其他";if(a.indexOf(x)<0)a.push(x)});
+return a.sort(function(x,y){var ix=AREA_ORDER.indexOf(x),iy=AREA_ORDER.indexOf(y);return (ix<0?99:ix)-(iy<0?99:iy)})}
 var occByUid={};
 shareOcc.forEach(function(o){occByUid[o.uid]=o});
 document.getElementById("shareList").innerHTML=FEATURED_DATES.map(function(g){
 var items=shareOcc.filter(function(o){return o.dateKey===g.key});
 var head='<div class="share-date'+(g.holiday?' holiday':'')+'">'+g.label+
 (g.holiday?'・'+g.name+'放假':'')+'<span class="cnt">'+items.length+' 場</span></div>';
-return head+items.map(function(o){
+return head+areasOf(items).map(function(area){
+var sub=items.filter(function(o){return (o.ev.area||"其他")===area});
+return '<div class="share-area">'+area+'（'+sub.length+' 場）</div>'+sub.map(function(o){
 var e=o.ev,tags=[];
 if(e.kids==="core")tags.push("親子首選");
 if(e.kids==="family")tags.push("親子友善");
@@ -1079,6 +1085,7 @@ if(e.fb)tags.push("Facebook 新增");
 return '<label class="share-item"><input type="checkbox" value="'+o.uid+'"'+
 (HOT_UIDS.indexOf(o.uid)>=0?" checked":"")+'><span><span class="t">'+e.title+'</span><br>'+
 '<span class="m">'+cleanTime(e)+'<br>'+e.place+(tags.length?"<br>"+tags.join("・"):"")+'</span></span></label>';
+}).join("");
 }).join("");
 }).join("");
 
@@ -1098,7 +1105,9 @@ var items=picked.filter(function(o){return o.dateKey===g.key});
 if(!items.length)return;
 lines.push("");
 lines.push("■ "+g.label+(g.holiday?"・"+g.name+"放假":""));
-items.forEach(function(o){
+areasOf(items).forEach(function(area){
+lines.push("【"+area+"】");
+items.filter(function(o){return (o.ev.area||"其他")===area}).forEach(function(o){
 var e=o.ev,tags=[];
 if(e.kids==="core")tags.push("親子首選");
 if(e.kids==="family")tags.push("親子友善");
