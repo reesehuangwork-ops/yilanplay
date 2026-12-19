@@ -1014,6 +1014,13 @@ return '<article class="cal-ev'+(e.kids==="core"?' is-kids':'')+'">'+
 '<p class="fee">費用：'+e.fee+(e.note?'<br>'+e.note:'')+'</p>'+
 (e.reg?'<a class="src" href="'+e.reg+'" target="_blank" rel="noopener">'+(e.regName||"立即報名")+' ↗</a><br>':"")+'<a class="src" href="'+e.src+'" target="_blank" rel="noopener">來源：'+e.srcName+' ↗</a></article>';
 }
+function areaOf(e){if(e.area)return e.area;
+var t=(e.place||"")+" "+(e.title||"");
+var towns=["頭城","礁溪","宜蘭市","壯圍","員山","五結","羅東","冬山","三星","蘇澳","南澳","大同"];
+for(var i=0;i<towns.length;i++){if(t.indexOf(towns[i])>=0)return towns[i]}
+var kw=[["蘭陽博物館","頭城"],["湯圍溝","礁溪"],["五峰旗","礁溪"],["傳藝","五結"],["中興文創","五結"],["綠舞","五結"],["文化工場","羅東"],["美術館","宜蘭市"],["文學館","宜蘭市"],["演藝廳","宜蘭市"],["運動公園","宜蘭市"],["縣議會","宜蘭市"],["縣政府","宜蘭市"],["圖書館","宜蘭市"],["賣捌所","宜蘭市"],["舊城","宜蘭市"],["宜蘭大學","宜蘭市"],["宜大","宜蘭市"],["神農","宜蘭市"]];
+for(var j=0;j<kw.length;j++){if(t.indexOf(kw[j][0])>=0)return kw[j][1]}
+return "其他"}
 function renderCalDay(){
 var k=calSelected,hol=HOLIDAYS[k],list=calByDate[k]||[];
 var title=calDateLabel(k)+(hol?"・"+hol+"放假":"");
@@ -1030,9 +1037,9 @@ return;
 }
 var kidsCount=list.filter(function(e){return e.kids==="core"}).length;
 var AREA_ORDER=["頭城","礁溪","宜蘭市","壯圍","員山","五結","羅東","冬山","三星","蘇澳","南澳","大同"];
-var areas=[];list.forEach(function(e){var a=e.area||"其他";if(areas.indexOf(a)<0)areas.push(a)});
+var areas=[];list.forEach(function(e){var a=areaOf(e);if(areas.indexOf(a)<0)areas.push(a)});
 areas.sort(function(a,b){var ia=AREA_ORDER.indexOf(a),ib=AREA_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
-var grouped=areas.map(function(a){var items=list.filter(function(e){return (e.area||"其他")===a});
+var grouped=areas.map(function(a){var items=list.filter(function(e){return areaOf(e)===a});
 return '<h4 class="cal-area">'+a+'（'+items.length+' 場）</h4><div class="cal-list">'+items.map(calEvHtml).join("")+'</div>'}).join("");
 box.innerHTML='<h3>'+title+'・共 '+list.length+' 場</h3>'+
 '<p class="sub">依區域分組，組內依開始時間排序'+(kidsCount?'，其中親子首選 '+kidsCount+' 場（橘框）':'')+'；出發前請再確認主辦單位公告。</p>'+grouped;
