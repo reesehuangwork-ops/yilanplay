@@ -119,6 +119,7 @@ background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(
 .kids-zone{background:linear-gradient(180deg,var(--orange-soft),var(--surface));border:2px solid var(--orange);
 border-radius:22px;padding:20px 16px 8px}
 .kids-zone h2{color:var(--orange)}
+.kids-area{grid-column:1/-1;margin:16px 0 2px;font-size:1.05rem;font-weight:900;color:var(--teal);border-left:5px solid var(--orange);padding-left:10px}
 .kids-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:14px}
 
 /* filters + cards */
@@ -701,9 +702,17 @@ return '<article class="ev'+(e.kids==="core"?' is-kids':'')+'"><div class="badge
 '<p>'+e.desc+'</p><div class="note">費用：'+e.fee+(e.note?'<br>'+e.note:'')+'</div>'+
 (e.reg?'<a class="src" href="'+e.reg+'" target="_blank" rel="noopener">'+(e.regName||"立即報名")+' ↗</a><br>':"")+'<a class="src" href="'+e.src+'" target="_blank" rel="noopener">來源：'+e.srcName+' ↗</a></article>';
 }
-var kidsEvents=EVENTS.filter(function(e){return e.kids==="core"})
-.sort(function(a,b){return (a.days[0]===b.days[0]?0:(a.days[0]==="sat"?-1:1))||((a.start||99)-(b.start||99))});
-document.getElementById("kidsGrid").innerHTML=kidsEvents.map(function(e){return cardHtml(e)}).join("");
+var kidsEvents=EVENTS.filter(function(e){return e.kids==="core"});
+var kidsAreas=[];kidsEvents.forEach(function(e){var a=e.area||"其他";if(kidsAreas.indexOf(a)<0)kidsAreas.push(a)});
+kidsAreas.sort(function(a,b){
+var ca=kidsEvents.filter(function(e){return (e.area||"其他")===a}).length;
+var cb=kidsEvents.filter(function(e){return (e.area||"其他")===b}).length;
+return ca-cb});
+document.getElementById("kidsGrid").innerHTML=kidsAreas.map(function(a){
+var items=kidsEvents.filter(function(e){return (e.area||"其他")===a})
+.sort(function(x,y){return (x.days[0]===y.days[0]?0:(x.days[0]==="sat"?-1:1))||((x.start||99)-(y.start||99))});
+return '<h3 class="kids-area">'+a+'（'+items.length+' 場）</h3>'+items.map(function(e){return cardHtml(e)}).join("");
+}).join("");
 
 
 /* calendar: click a date, list that day's collected events.
