@@ -348,6 +348,8 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 <div class="alert">⚠ <b>先報名提醒：</b>縣立圖書館「蘭來講台語」親子 DIY 每場限 30 組，線上報名到 12/24 中午截止（現場另留 15 組）；傳藝縣民日 12/25–27 是 12 月最後一梯，設籍宜蘭或身分證 G 開頭持證免費入園。</div>
 </section>
 
+<div class="save-desk"><button type="button" id="saveDeskBtn">把宜蘭去哪玩存到手機桌面</button><p>下次查活動，一點就開</p><div class="save-steps" id="saveSteps"><b>iPhone：</b>點下方分享圖示 → 加入主畫面 → 加入<br><b>Android：</b>點右上角 ⋯ → 加到主畫面 → 加入</div></div>
+<script>document.getElementById("saveDeskBtn").addEventListener("click",function(){var el=document.getElementById("saveSteps");el.style.display=el.style.display==="block"?"none":"block";if(window.gtag)gtag("event","save_desktop_click");});</script>
 <section aria-labelledby="h-timeline">
 <h2 id="h-timeline">一天時間軸</h2>
 <p class="lead">橫條是活動時段，橘色就是親子活動。白天親子最密，傍晚以後換市集、燈飾和音樂會接力。</p>
@@ -401,8 +403,7 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 </div>
 </section>
 
-<div class="save-desk"><button type="button" id="saveDeskBtn">存到手機桌面</button><p>下次查活動，一點就開</p><div class="save-steps" id="saveSteps"><b>iPhone：</b>點下方分享圖示 → 加入主畫面 → 加入<br><b>Android：</b>點右上角 ⋯ → 加到主畫面 → 加入</div></div>
-<script>document.getElementById("saveDeskBtn").addEventListener("click",function(){var el=document.getElementById("saveSteps");el.style.display=el.style.display==="block"?"none":"block";if(window.gtag)gtag("event","save_desktop_click");});</script>
+
 <section aria-labelledby="h-copy">
 <h2 id="h-copy">複製週末、假日重點，分享給朋友</h2>
 <p class="lead">勾選清單包含下週 12/25（五）行憲紀念日、12/26（六）、12/27（日）活動，依日期、區域分組勾選。複製時只會帶你勾的場次，依日期、區域分段列出，再加上雨天提醒和這個頁面的網址，貼到 LINE 或社群就能傳。</p>
