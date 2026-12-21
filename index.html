@@ -380,7 +380,7 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 
 <section class="camp-zone" aria-labelledby="h-camps">
 <h2 id="h-camps">寒假營隊專區｜限額營隊先報名</h2>
-<p class="lead"><strong>2027 年 1 月 18 日至 2 月 3 日</strong>寒假期間，已開放報名的營隊集中在這裡，共 <span id="campCount">11</span> 個，依開始日期排序，日期未定者列最後並標需確認。多數營隊限額、額滿就關，<strong>限額營隊先報名</strong>：早鳥和截止日寫在每張卡上，點連結直接報名。</p>
+<p class="lead"><strong>2027 年 1 月 18 日至 2 月 3 日</strong>寒假期間，已開放報名的營隊集中在這裡，共 <span id="campCount">12</span> 個，依開始日期排序，日期未定者列最後並標需確認。多數營隊限額、額滿就關，<strong>限額營隊先報名</strong>：早鳥和截止日寫在每張卡上，點連結直接報名。</p>
 <div class="kids-grid" id="campGrid"></div>
 </section>
 
@@ -961,9 +961,12 @@ DAILY_SPECIALS["2027-01-30"]=(DAILY_SPECIALS["2027-01-30"]||[]).concat([D("礁�
 DAILY_SPECIALS["2027-01-31"]=(DAILY_SPECIALS["2027-01-31"]||[]).concat([D("宜蘭親子館・可愛小鞭炮（春節特別活動）",15.0,15.5,"15:00–15:30・2–6 歲・8 組","宜蘭親子館暨培力中心（宜蘭市中山路二段 462 號 3 樓）","親子活動","core",false,"費用需確認・12/22 起育兒資源網線上預約","嬰幼兒分齡親子活動，12/22 起在宜蘭縣育兒資源網預約，部分場次現場排隊，詳見親子館行事曆。","https://www.facebook.com/YILANBrauoParentChildCenter/posts/pfbid02xYc421DE5FG9we9p6JDcPmkLH9BbNhcjR6znwstMkz75q51uD3YKzZv2iiLK4Vh1l","Facebook 貼文（宜蘭親子館）",false,true),D("礁溪親子館・四季小慶典迎新春",10.0,11.0,"10:00–11:00・4–6 歲","礁溪親子館（礁溪鄉）","親子活動","core",false,"費用需確認・12/26 起育兒資源網 2.0 預約","分齡親子活動，12/26 起在宜蘭縣育兒資源網 2.0 預約；親子館 1/1–1/8 裝修不開放共玩。","https://www.facebook.com/miJiaoxi/posts/pfbid0NHXbMgi3phiD8TU4i2sM99MvDNA3J1w8aXwcDdqTRLRVFVn622nXPGxa49ooN6q5l","Facebook 貼文（礁溪親子館）",false,true)]);
 DAILY_SPECIALS["2027-02-05"]=(DAILY_SPECIALS["2027-02-05"]||[]).concat([D("淨根慈惠堂新春點燈・鴻運納吉燈",23,24,"除夕 23:00 守歲啟燈・2/6–2/8 新春敬點","淨根慈惠堂（頭城鎮金面里金面路 341 之 3 號）","節慶","family",false,"每份 300 元・名額有限","羊年新春點燈祈福，現場或線上報名。","https://www.facebook.com/events/1893452551663265/","Facebook 活動頁",false,true)]);
 
+DAILY_SPECIALS["2027-01-25"]=(DAILY_SPECIALS["2027-01-25"]||[]).concat([D("宜蘭高中寒假「走進資優班」營隊（第十一屆）",7.5,17,"1/25–1/26 兩天・07:30–17:00（1/26 至 17:20）","國立宜蘭高中（宜蘭市）","寒假營隊","none",false,"300 元・活動當天繳交・正取 36 名、備取 5 名・報名至 1/6 截止","國二、國三同學兩天走進高中數理資優班，挑戰生物、資訊、化學、物理、數學、地科任務與定向運動；掃簡章 QR code 表單報名，1/11 前於 IG 公布錄取。","https://www.instagram.com/ylsh._113/","IG ylsh._113（報名至 1/6）",false,false)]);
+DAILY_SPECIALS["2027-01-26"]=(DAILY_SPECIALS["2027-01-26"]||[]).concat([D("宜蘭高中寒假「走進資優班」營隊（第十一屆）",7.75,17.33,"1/25–1/26 兩天・07:30–17:00（1/26 至 17:20）","國立宜蘭高中（宜蘭市）","寒假營隊","none",false,"300 元・活動當天繳交・正取 36 名、備取 5 名・報名至 1/6 截止","國二、國三同學兩天走進高中數理資優班，挑戰生物、資訊、化學、物理、數學、地科任務與定向運動；掃簡章 QR code 表單報名，1/11 前於 IG 公布錄取。","https://www.instagram.com/ylsh._113/","IG ylsh._113（報名至 1/6）",false,false)]);
+
 /* winter camp section: collect camps already in DAILY_SPECIALS, dedupe by title, sort by date */
 (function(){
-var deadlines={"華德福":"已開放報名・限 10 人","生態冬令營":"各梯次上課前 5 天截止","KEEPLAYING":"已開放報名","峯云":"已開放預約報名","魚類偵探社":"報名至 1/20 截止","Global Art":"早鳥至 12/25 截止","今日宜創":"私訊索取報名表單","河馬":"額滿為止・每梯 20 名","全球愛":"表單報名・額滿為止","救國團":"早鳥至 12/30 前","宜蘭高中":"報名至 1/3 截止・1/6 公布錄取"};
+var deadlines={"華德福":"已開放報名・限 10 人","生態冬令營":"各梯次上課前 5 天截止","KEEPLAYING":"已開放報名","峯云":"已開放預約報名","魚類偵探社":"報名至 1/20 截止","Global Art":"早鳥至 12/25 截止","今日宜創":"私訊索取報名表單","河馬":"額滿為止・每梯 20 名","全球愛":"表單報名・額滿為止","救國團":"早鳥至 12/30 前","雙語營":"報名至 1/3 截止・1/6 公布錄取","走進資優班":"報名至 1/6 截止・1/11 前公布錄取（IG ylsh._113）"};
 var seen={},camps=[];
 Object.keys(DAILY_SPECIALS).sort().forEach(function(k){
 (DAILY_SPECIALS[k]||[]).forEach(function(e){
@@ -972,12 +975,12 @@ if(seen[e.title])return;seen[e.title]=1;
 camps.push({date:k,ev:e});
 });
 });
-function campStart(c){if(c.ev.title.indexOf("宜蘭高中")>=0)return "2027-12-31";var m=c.ev.time.match(/(\d+)\/(\d+)/);return m?("2027-"+("0"+m[1]).slice(-2)+"-"+("0"+m[2]).slice(-2)):c.date}
+function campStart(c){if(c.ev.title.indexOf("雙語營")>=0)return "2027-12-31";var m=c.ev.time.match(/(\d+)\/(\d+)/);return m?("2027-"+("0"+m[1]).slice(-2)+"-"+("0"+m[2]).slice(-2)):c.date}
 camps.sort(function(a,b){var x=campStart(a),y=campStart(b);return x<y?-1:(x>y?1:((a.ev.start||99)-(b.ev.start||99)))});
 document.getElementById("campCount").textContent=camps.length;
 document.getElementById("campGrid").innerHTML=camps.map(function(c){
 var e=c.ev,d=parseKey(c.date);
-var tm=e.time.match(/(\d+)\/(\d+)/);var label=e.title.indexOf("宜蘭高中")>=0?"日期需確認":(tm?tm[1]+"/"+tm[2]+" 起":(d.getMonth()+1)+"/"+d.getDate()+"（"+WEEK_NAMES[d.getDay()]+"）起");
+var tm=e.time.match(/(\d+)\/(\d+)/);var label=e.title.indexOf("雙語營")>=0?"日期需確認":(tm?tm[1]+"/"+tm[2]+" 起":(d.getMonth()+1)+"/"+d.getDate()+"（"+WEEK_NAMES[d.getDay()]+"）起");
 var dl="以主辦公告為準";
 Object.keys(deadlines).forEach(function(key){if(e.title.indexOf(key)>=0)dl=deadlines[key]});
 var badges='<span class="badge">'+label+'</span><span class="badge">寒假營隊</span>';
