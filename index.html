@@ -283,7 +283,7 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 @media print{.ev-more{display:contents!important}.ev-toggle{display:none!important}}
 .social{display:flex;gap:10px;align-items:center}.social a{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;text-decoration:none;color:#123;font-weight:700;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}.social svg{width:22px;height:22px}.social-foot{justify-content:center;margin:14px 0}
 .save-desk{text-align:center;margin:18px 0}.save-desk button{background:#e9742f;color:#fff;border:0;border-radius:999px;padding:12px 28px;font-size:1.05rem;font-weight:900;cursor:pointer}.save-desk p{color:#567;margin:8px 0 0}.save-steps{display:none;max-width:520px;margin:12px auto 0;text-align:left;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.share-btn{align-self:flex-start;margin-top:8px;border:2px solid var(--orange);background:var(--surface);color:var(--orange);border-radius:999px;padding:6px 18px;font-weight:900;font-size:.9rem;min-height:40px;font-family:inherit;cursor:pointer}
+.share-btn{align-self:stretch;width:100%;text-align:center;margin-top:8px;border:2px solid var(--orange);background:var(--surface);color:var(--orange);border-radius:999px;padding:6px 18px;font-weight:900;font-size:.9rem;min-height:40px;font-family:inherit;cursor:pointer}
 .share-btn:active{background:var(--orange);color:#fff}
 .pick .share-btn{background:rgba(255,255,255,.92)}
 @media print{.share-btn{display:none!important}}
@@ -349,13 +349,13 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 <div class="when">12/26（六）11:00 起・礁溪溫泉公園</div>
 <h3>蘭城暴動 LanTownRiot：礁溪龐克復興 Vol.2</h3>
 <p>佛光大學熱音社主辦，八十八顆芭樂籽、胖虎、BB彈等樂團加學生團體接力演出。單人票 1,000 元、雙人票 1,800 元、現場票 1,200 元，購票與時程以主辦公告為準。</p>
-<button type="button" class="share-btn" data-share-title="%E8%98%AD%E5%9F%8E%E6%9A%B4%E5%8B%95%20LanTownRiot%EF%BC%9A%E7%A4%81%E6%BA%AA%E9%BE%90%E5%85%8B%E5%BE%A9%E8%88%88%20Vol.2" data-share-text="%E6%88%91%E7%9C%8B%E5%88%B0%E9%80%99%E5%80%8B%E6%B4%BB%E5%8B%95%EF%BC%9A%E8%98%AD%E5%9F%8E%E6%9A%B4%E5%8B%95%20LanTownRiot%EF%BC%9A%E7%A4%81%E6%BA%AA%E9%BE%90%E5%85%8B%E5%BE%A9%E8%88%88%20Vol.2%0A%F0%9F%93%85%2012%2F26%EF%BC%88%E5%85%AD%EF%BC%8911%3A00%20%E8%B5%B7%0A%F0%9F%93%8D%20%E7%A4%81%E6%BA%AA%E6%BA%AB%E6%B3%89%E5%85%AC%E5%9C%92%EF%BC%88%E7%A4%81%E6%BA%AA%EF%BC%89%0A%F0%9F%92%B0%20%E5%96%AE%E4%BA%BA%E7%A5%A8%201%2C000%20%E5%85%83%E3%80%81%E9%9B%99%E4%BA%BA%E7%A5%A8%201%2C800%20%E5%85%83%E3%80%81%E7%8F%BE%E5%A0%B4%E7%A5%A8%201%2C200%20%E5%85%83%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A%2F%2Fyilanplay.tw%2F" aria-label="分享這個活動">分享</button>
+<button type="button" class="share-btn" data-share-title="%E8%98%AD%E5%9F%8E%E6%9A%B4%E5%8B%95%20LanTownRiot%EF%BC%9A%E7%A4%81%E6%BA%AA%E9%BE%90%E5%85%8B%E5%BE%A9%E8%88%88%20Vol.2" data-share-text="%E6%88%91%E7%9C%8B%E5%88%B0%E9%80%99%E5%80%8B%E6%B4%BB%E5%8B%95%EF%BC%9A%E8%98%AD%E5%9F%8E%E6%9A%B4%E5%8B%95%20LanTownRiot%EF%BC%9A%E7%A4%81%E6%BA%AA%E9%BE%90%E5%85%8B%E5%BE%A9%E8%88%88%20Vol.2%0A%F0%9F%93%85%2012%2F26%EF%BC%88%E5%85%AD%EF%BC%8911%3A00%20%E8%B5%B7%0A%F0%9F%93%8D%20%E7%A4%81%E6%BA%AA%E6%BA%AB%E6%B3%89%E5%85%AC%E5%9C%92%EF%BC%88%E7%A4%81%E6%BA%AA%EF%BC%89%0A%F0%9F%92%B0%20%E5%96%AE%E4%BA%BA%E7%A5%A8%201%2C000%20%E5%85%83%E3%80%81%E9%9B%99%E4%BA%BA%E7%A5%A8%201%2C800%20%E5%85%83%E3%80%81%E7%8F%BE%E5%A0%B4%E7%A5%A8%201%2C200%20%E5%85%83%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A%2F%2Fyilanplay.tw%2F" aria-label="跟朋友分享這個活動">跟朋友分享這個活動</button>
 </article>
 <article class="pick sun">
 <div class="when">12/27（日）10:30、15:00・宜蘭演藝廳</div>
 <h3>米特動物樂園《Do Re Mi 喜咧兜？》</h3>
 <p>臺語親子音樂劇，動物樂手現場演奏，建議 2–10 歲。票價 600–2,000 元，OPENTIX 售票，熱門場次先買票。</p>
-<button type="button" class="share-btn" data-share-title="%E7%B1%B3%E7%89%B9%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92%E3%80%8ADo%20Re%20Mi%20%E5%96%9C%E5%92%A7%E5%85%9C%EF%BC%9F%E3%80%8B" data-share-text="%E6%88%91%E7%9C%8B%E5%88%B0%E9%80%99%E5%80%8B%E6%B4%BB%E5%8B%95%EF%BC%9A%E7%B1%B3%E7%89%B9%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92%E3%80%8ADo%20Re%20Mi%20%E5%96%9C%E5%92%A7%E5%85%9C%EF%BC%9F%E3%80%8B%0A%F0%9F%93%85%2012%2F27%EF%BC%88%E6%97%A5%EF%BC%8910%3A30%E3%80%8115%3A00%0A%F0%9F%93%8D%20%E5%AE%9C%E8%98%AD%E6%BC%94%E8%97%9D%E5%BB%B3%EF%BC%88%E5%AE%9C%E8%98%AD%E5%B8%82%EF%BC%89%0A%F0%9F%92%B0%20%E7%A5%A8%E5%83%B9%20600%E2%80%932%2C000%20%E5%85%83%E3%83%BBOPENTIX%20%E5%94%AE%E7%A5%A8%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A%2F%2Fyilanplay.tw%2F" aria-label="分享這個活動">分享</button>
+<button type="button" class="share-btn" data-share-title="%E7%B1%B3%E7%89%B9%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92%E3%80%8ADo%20Re%20Mi%20%E5%96%9C%E5%92%A7%E5%85%9C%EF%BC%9F%E3%80%8B" data-share-text="%E6%88%91%E7%9C%8B%E5%88%B0%E9%80%99%E5%80%8B%E6%B4%BB%E5%8B%95%EF%BC%9A%E7%B1%B3%E7%89%B9%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92%E3%80%8ADo%20Re%20Mi%20%E5%96%9C%E5%92%A7%E5%85%9C%EF%BC%9F%E3%80%8B%0A%F0%9F%93%85%2012%2F27%EF%BC%88%E6%97%A5%EF%BC%8910%3A30%E3%80%8115%3A00%0A%F0%9F%93%8D%20%E5%AE%9C%E8%98%AD%E6%BC%94%E8%97%9D%E5%BB%B3%EF%BC%88%E5%AE%9C%E8%98%AD%E5%B8%82%EF%BC%89%0A%F0%9F%92%B0%20%E7%A5%A8%E5%83%B9%20600%E2%80%932%2C000%20%E5%85%83%E3%83%BBOPENTIX%20%E5%94%AE%E7%A5%A8%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A%2F%2Fyilanplay.tw%2F" aria-label="跟朋友分享這個活動">跟朋友分享這個活動</button>
 </article>
 </div>
 <div class="alert">⚠ <b>先報名提醒：</b>縣立圖書館「蘭來講台語」親子 DIY 每場限 30 組，線上報名到 12/24 中午截止（現場另留 15 組）；傳藝縣民日 12/25–27 是 12 月最後一梯，設籍宜蘭或身分證 G 開頭持證免費入園。</div>
@@ -708,7 +708,7 @@ return "我看到這個活動："+title+"\n📅 "+dateTime+"\n📍 "+placeLine+"
 }
 function shareBtnHtml(title,dateTime,place,area,fee){
 var text=shareTextFor(title,dateTime,place,area,fee);
-return '<button type="button" class="share-btn" data-share-title="'+encodeURIComponent(title)+'" data-share-text="'+encodeURIComponent(text)+'" aria-label="分享這個活動">分享</button>';
+return '<button type="button" class="share-btn" data-share-title="'+encodeURIComponent(title)+'" data-share-text="'+encodeURIComponent(text)+'" aria-label="跟朋友分享這個活動">跟朋友分享這個活動</button>';
 }
 document.addEventListener("click",function(ev){
 var btn=ev.target.closest?ev.target.closest(".share-btn"):null;
@@ -719,7 +719,7 @@ function trackShare(method){if(typeof gtag==="function")gtag("event","card_share
 function copied(){
 trackShare("copy");
 btn.textContent="已複製，貼上就能分享";
-setTimeout(function(){btn.textContent="分享"},2600);
+setTimeout(function(){btn.textContent="跟朋友分享這個活動"},2600);
 }
 function copyFallback(){
 if(navigator.clipboard&&navigator.clipboard.writeText){
