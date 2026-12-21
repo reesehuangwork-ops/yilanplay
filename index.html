@@ -734,7 +734,8 @@ try{document.execCommand("copy");copied();}
 catch(e){btn.textContent="複製失敗，請長按選取文字";}
 document.body.removeChild(ta);
 }
-if(navigator.share){
+var isTouch=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
+if(navigator.share&&isTouch){
 navigator.share({title:title,text:text}).then(function(){trackShare("native")},function(err){
 if(err&&err.name==="AbortError")return;
 copyFallback();
