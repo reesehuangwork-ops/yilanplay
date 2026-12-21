@@ -423,29 +423,6 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 </section>
 
 
-<section aria-labelledby="h-copy">
-<h2 id="h-copy">複製週末、假日重點，分享給朋友</h2>
-<p class="lead">勾選清單包含下週 12/25（五）行憲紀念日、12/26（六）、12/27（日）活動，依日期、區域分組勾選。複製時只會帶你勾的場次，依日期、區域分段列出，再加上雨天提醒和這個頁面的網址，貼到 LINE 或社群就能傳。</p>
-<div class="card">
-<div class="share-head">
-<p>已勾選 <span class="share-count" id="shareCount">0</span> 項活動</p>
-<button type="button" id="copyBtn">複製週末、假日重點</button>
-</div>
-<div class="presets" role="group" aria-label="快速勾選">
-<button type="button" data-preset="hot">熱門推薦</button>
-<button type="button" data-preset="kids">親子首選</button>
-<button type="button" data-preset="free">全部免費</button>
-<button type="button" data-preset="fb">Facebook 新增</button>
-<button type="button" data-preset="all">全選</button>
-<button type="button" data-preset="none">清除</button>
-</div>
-<div class="share-list" id="shareList"></div>
-<div class="share-preview">
-<label for="shareText">複製內容預覽</label>
-<textarea id="shareText" readonly rows="10"></textarea>
-</div>
-</div>
-</section>
 
 <section aria-labelledby="h-charts">
 <h2 id="h-charts">用圖表看這個週末</h2>
@@ -1237,7 +1214,7 @@ function areasOf(items){var a=[];items.forEach(function(o){var x=o.ev.area||"其
 return a.sort(function(x,y){var ix=AREA_ORDER.indexOf(x),iy=AREA_ORDER.indexOf(y);return (ix<0?99:ix)-(iy<0?99:iy)})}
 var occByUid={};
 shareOcc.forEach(function(o){occByUid[o.uid]=o});
-document.getElementById("shareList").innerHTML=FEATURED_DATES.map(function(g){
+var _sl=document.getElementById("shareList");if(_sl)_sl.innerHTML=FEATURED_DATES.map(function(g){
 var items=shareOcc.filter(function(o){return o.dateKey===g.key});
 var head='<div class="share-date'+(g.holiday?' holiday':'')+'">'+g.label+
 (g.holiday?'・'+g.name+'放假':'')+'<span class="cnt">'+items.length+' 場</span></div>';
@@ -1294,11 +1271,11 @@ return lines.join("\n");
 }
 function refreshShare(){
 var n=selectedEvents().length;
-document.getElementById("shareCount").textContent=n;
-document.getElementById("shareText").value=buildShareText();
-document.getElementById("copyBtn").disabled=false;
+var _sc=document.getElementById("shareCount");if(_sc)_sc.textContent=n;
+var _st=document.getElementById("shareText");if(_st)_st.value=buildShareText();
+var _cb2=document.getElementById("copyBtn");if(_cb2)_cb2.disabled=false;
 }
-document.getElementById("shareList").addEventListener("change",refreshShare);
+var _sl2=document.getElementById("shareList");if(_sl2)_sl2.addEventListener("change",refreshShare);
 document.querySelectorAll(".presets button").forEach(function(btn){
 btn.addEventListener("click",function(){
 var p=btn.getAttribute("data-preset");
@@ -1316,7 +1293,7 @@ refreshShare();
 });
 refreshShare();
 
-document.getElementById("copyBtn").addEventListener("click",function(){
+var _cb=document.getElementById("copyBtn");if(_cb)_cb.addEventListener("click",function(){
 var btn=this, text=buildShareText();
 function done(){btn.textContent="已複製，貼上就能分享";setTimeout(function(){btn.textContent="複製週末、假日重點"},2600)}
 if(navigator.clipboard&&navigator.clipboard.writeText){
