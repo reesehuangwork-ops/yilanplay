@@ -372,7 +372,7 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 
 <section class="kids-zone" aria-labelledby="h-kids">
 <h2 id="h-kids">親子專區｜帶孩子先看這裡</h2>
-<p class="lead">連假親子重點在宜蘭市和五結：縣立圖書館「蘭來講台語」免費 DIY 與台語繪本說故事（限 30 組，先報名）、週日米特動物樂園親子音樂劇與兩場假日故事劇場；傳藝園區縣民日最後一梯，齊天大聖、布袋戲天天演。同一區域放一起、場次少的區域先列，區內依日期時間排。</p>
+<p class="lead"><strong>12 月 25 日（五）行憲紀念日、26 日（六）、27 日（日）</strong>三天連假的親子精選。連假親子重點在宜蘭市和五結：縣立圖書館「蘭來講台語」免費 DIY 與台語繪本說故事（限 30 組，先報名）、週日米特動物樂園親子音樂劇與兩場假日故事劇場；傳藝園區縣民日最後一梯，齊天大聖、布袋戲天天演。同一區域放一起、場次少的區域先列，區內依日期時間排。</p>
 <div class="kids-grid" id="kidsGrid"></div>
 </section>
 
@@ -677,7 +677,7 @@ Math.round(s[1]/OCC.length*100)+'%）</div>';
 }).join("");
 
 /* cards */
-function dayLabel(e){if(e.days.length===3)return "12/25–27 三天";if(e.days.length===2)return "週五＋週六";return e.days[0]==="sat"?"週六 12/26":"週日 12/27"}
+function dayLabel(e){var m={fri:"12/25（五）行憲紀念日",sat:"12/26（六）",sun:"12/27（日）"};if(e.days.length===3)return "12/25–27 三天";return e.days.map(function(d){return m[d]}).join("＋")}
 function cleanTime(e){
 return e.time.replace(/^12\/25–12\/27\s*/,"").replace(/^12\/25（五）、12\/26（六）\s*/,"").replace(/^12\/26（六）\s*/,"").replace(/^12\/27（日）\s*/,"");
 }
