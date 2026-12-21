@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="宜蘭去哪玩(活動彙整板)：行事曆收錄2026年12月20日至2027年1月6日每日活動；週末假日精選12月25日行憲紀念日、26日、27日，含傳藝縣民日、聖誕市集、蘭城暴動音樂祭與親子專區，可勾選複製分享給朋友。">
+<meta name="description" content="宜蘭去哪玩(活動彙整板)：行事曆收錄2026年12月20日至2027年2月20日活動，近18天每日活動、遠期以已開放報名活動為主；週末假日精選12月25日行憲紀念日、26日、27日，含傳藝縣民日、聖誕市集、蘭城暴動音樂祭與親子專區，可勾選複製分享給朋友。">
 <link rel="canonical" href="https://yilanplay.tw/">
 <meta property="og:url" content="https://yilanplay.tw/">
 <meta property="og:title" content="宜蘭去哪玩｜宜蘭週末活動・親子活動彙整">
@@ -303,7 +303,7 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 
 <section aria-labelledby="h-cal">
 <h2 id="h-cal">行事曆｜點日期看當天活動</h2>
-<p class="lead">行事曆收錄<strong>每日</strong>宜蘭活動，目前收錄到 <strong>2027 年 1 月 6 日</strong>，每 2 天更新往後滾動。週六、週日與紅字放假日特別標示，親子活動用橘點；點任一日期，下方就列出當天活動（含展期中的展覽與夜間燈飾，休館日不列該場館）。</p>
+<p class="lead">行事曆收錄<strong>每日</strong>宜蘭活動，目前收錄到 <strong>2027 年 2 月 20 日</strong>：近 18 天是每日活動，之後到 2 個月以已開放報名或已宣傳的活動為主（營隊、演出售票、節慶市集、展覽檔期），每 2 天更新補齊。週六、週日與紅字放假日特別標示，親子活動用橘點；點任一日期，下方就列出當天活動（含展期中的展覽與夜間燈飾，休館日不列該場館）。</p>
 <div class="card">
 <div class="cal-box">
 <div class="cal-head">
@@ -324,7 +324,7 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 <div class="weekend">日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div class="weekend">六</div>
 </div>
 <div class="cal-grid" id="calGrid"></div>
-<p class="cal-note">目前每日收錄範圍：2026 年 12 月 20 日至 2027 年 1 月 6 日，每 2 天更新往後滾動；範圍外日期顯示尚未收錄。紅字放假日依行政院人事行政總處政府行政機關辦公日曆表標示（2026 年 12 月至 2027 年）；民間企業與學校放假可能不同，請以各單位公告為準。各場館休館日（如週一、週三、每月最後一天）已排除，臨時休館以館方公告為準。</p>
+<p class="cal-note">目前收錄範圍：2026 年 12 月 20 日至 2027 年 2 月 20 日；近 18 天每日活動，遠期以已開放報名活動為主、每 2 天更新補齊，範圍外日期顯示尚未收錄。紅字放假日依行政院人事行政總處政府行政機關辦公日曆表標示（2026 年 12 月至 2027 年）；民間企業與學校放假可能不同，請以各單位公告為準。各場館休館日（如週一、週三、每月最後一天）已排除，臨時休館以館方公告為準。</p>
 </div>
 <div class="cal-day" id="calDay" aria-live="polite"></div>
 </div>
@@ -732,7 +732,7 @@ function parseKey(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
 /* daily calendar coverage: 2026-12-20 to 2027-01-06, checked 2026-12-20.
    Rolling updates: extend DAILY_END, re-check closures/specials, keep
    12/25-27 curated list as the source for those three days. */
-var DAILY_START="2026-12-20", DAILY_END="2027-01-06";
+var DAILY_START="2026-12-20", DAILY_END="2027-02-20";
 function D(title,start,end,time,place,cat,kids,free,fee,desc,src,srcName,exhibit,fb){
 return {title:title,start:start,end:end,time:time,place:place,cat:cat,kids:kids,
 free:free,fee:fee,desc:desc,src:src,srcName:srcName,exhibit:!!exhibit,fb:!!fb};
@@ -766,7 +766,7 @@ k<="2026-12-29"?"《再現漢本》考古主題展到 12/29，另有《食物，
 "https://www.lym.gov.tw/ch/audience-service/visit/lym/","蘭陽博物館官網",true));
 }
 if(dow!==1){
-out.push(D("《動念如一》吳炫三、吳奇娜父女雙個展",9,17,"09:00–17:00（週一休館・展到 2027/1/10）",
+if(k<="2027-01-10")out.push(D("《動念如一》吳炫三、吳奇娜父女雙個展",9,17,"09:00–17:00（週一休館・展到 2027/1/10）",
 "宜蘭美術館（宜蘭市中山路三段 1 號）","展覽","none",false,"全票 50 元・優待票 30 元・宜蘭縣民免費",
 "吳炫三繪畫與陶瓷、吳奇娜雕刻，父女首度在宜蘭同展。",
 "https://www.e-land.gov.tw/News_Content.aspx?n=2720&s=414403","宜蘭縣政府公告",true));
@@ -781,18 +781,18 @@ out.push(D("《虛實交映》日本當代女性藝術展",9,17,"09:00–12:00�
 "草間彌生、蜷川實花、小松美羽等 15 位日本女性藝術家作品，中午休館一小時。",
 "https://lcwh.e-land.gov.tw/News_Content.aspx?n=2769&s=412149&sms=13718","羅東文化工場官網",true));
 }
-if(dow!==1&&!HOLIDAYS[k]&&k!=="2026-12-31"){
+if(dow!==1&&!HOLIDAYS[k]&&k!=="2026-12-31"&&k<="2027-01-12"){
 out.push(D("《知州大人李望洋與萬民衣》特展",9,17,"09:00–17:00（週一、國定假日及每月最後一天休館）",
 "宜蘭縣史館（宜蘭市縣政北路 3 號）","展覽","none",true,"免費入館",
 "全台唯一萬民衣原件首度公開，12/12 開展、限展約一個月，把握時間。",
 "https://yihistory.e-land.gov.tw/cp.aspx?n=15051","宜蘭縣史館官網",true));
 }
-if(dow===3){
+if(dow===3&&k<="2027-01-17"){
 out.push(D("映像節《追光》戶外燈飾・12 公尺聖誕樹",17,22,"17:00–22:00 亮燈（週三有料倉庫休館，戶外照常開放）",
 "中興文化創意園區（五結鄉中正路二段 6 之 8 號）","燈飾","family",false,"戶外欣賞・費用以園區公告為準",
 k<="2027-01-03"?"聖誕樹亮燈到 2027/1/3，南榕廣場裝置展到 2027/3/8。":"南榕廣場裝置展到 2027/3/8；聖誕樹亮燈已於 1/3 結束。",
 "https://www.e-land.gov.tw/News_Content.aspx?n=11419&s=414231","宜蘭縣政府公告",true));
-}else{
+}else if(k<="2027-01-17"){
 out.push(D("映像節《追光 LIGHT CHASING》光影展",10,22,"有料倉庫 10:00–18:00（週三休館・展到 2027/1/17）・戶外 17:00–22:00 亮燈",
 "中興文化創意園區（五結鄉中正路二段 6 之 8 號）","展覽","family",false,"依展區規定・戶外亮燈欣賞",
 k<="2027-01-03"?"10 多件國際光影藝術作品進駐老紙廠，12 公尺聖誕樹亮燈到 2027/1/3。":"10 多件國際光影藝術作品進駐老紙廠，展到 2027/1/17；聖誕樹亮燈已於 1/3 結束。",
@@ -814,9 +814,11 @@ out.push(D("《澂光映境》澂心藝術學會會員聯展",10,18,"10:00–13:
 if(dow!==1){
 out.push(D("宜蘭縣立圖書館試營運・黃春明特展",9,17,"09:00–17:00（週一休館・試營運期間）",
 "宜蘭縣立圖書館（宜蘭市復興路二段101號）","展覽","family",false,"入館費用以館方公告為準",
-"新館試營運，「春光在明媚—跟著黃春明悅讀宜蘭」特展首月展出撕畫原作與詩作手稿（原作到 2027/1/20）；一樓童書之森適合 0–5 歲親子。",
+k<="2027-01-20"?"新館試營運，「春光在明媚—跟著黃春明悅讀宜蘭」特展首月展出撕畫原作與詩作手稿（原作到 2027/1/20）；一樓童書之森適合 0–5 歲親子。":"新館試營運中，一樓童書之森適合 0–5 歲親子；特展與活動以館方公告為準。",
 "https://news.tvbs.com.tw/life/4068005","TVBS 新聞報導",true));
 }
+if(dow===6&&k>="2027-01-09")out.push(D("宜大神農有機及友善農民市集",9,15,"09:00–15:00（每週六）","國立宜蘭大學學生活動中心廣場（宜蘭市神農路一段1號）","市集","family",true,"免費入場・消費自理","有機與友善農場擺攤，適合全家採買；請自備購物袋，春節期間是否調整以主辦公告為準。","https://www.facebook.com/NIUfarmersmarket/","Facebook 粉絲專頁",false,true));
+if(k>="2027-02-01")out.push(D("羅莊櫻花步道賞櫻（花況需確認）",8,21,"全天開放・花季夜間點燈（2 月上中旬最盛，花況受天氣影響）","羅東鎮羅莊街十六份圳兩岸","賞花","family",true,"免費","約 2 公里山櫻步道，春節前後最盛；出發前一週請先查最新花況。","https://luodong.yilanminsu.com.tw/news/luodong-luozhuang-cherry-blossom-trail","羅東賞櫻資訊",true));
 out.push(D("宜蘭市市民之森聖誕點燈",17,23,"17:00–23:00 亮燈（展到 2027/3/1）",
 "宜蘭市公所市民之森廣場","燈飾","family",true,"免費",
 "聖誕主樹搭配雪人與冬日雪境佈置，市公所周邊一起亮燈。","https://life.tw/christmas","耶誕活動整理",true));
@@ -912,7 +914,18 @@ D("興創村市集・聖誕小鎮元旦加開場",10,18,"時間以園區公告�
 D("宜蘭搖擺到紐約！蘭燈爵士團新年音樂會",14.5,16,"14:30–16:00","宜蘭演藝廳（宜蘭市中山路二段 482 號）",
 "音樂會","none",false,"票價 300–1,200 元・OPENTIX 售票",
 "蘭燈爵士樂團年度音樂會，特別嘉賓黃瑞豐與紐約爵士女歌手 Aubrey Johnson，建議 8 歲以上。",
-"https://www.opentix.life/event/2117445150397403136","OPENTIX 售票頁")]
+"https://www.opentix.life/event/2117445150397403136","OPENTIX 售票頁")],
+"2027-01-10":[D("2027 宜蘭四季絕代雙礁馬拉松（含親子組 4K）",6,12,"清晨起跑・組別時段依大會公告","礁溪鄉窯烤山寨村","運動賽事","family",false,"全馬 1,300・半馬 1,200・健跑 1,000・親子組 750 元","報名已於 2026/11/27 截止，已報名者記得領物資；親子組 4K 無年齡限制。","https://irunner.biji.co/Yilan2027","賽事報名頁")],
+"2027-01-16":[D("雙子二重奏《初心》打擊樂音樂會",19.5,20.5,"19:30–20:30","宜蘭演藝廳（宜蘭市中山路二段 482 號）","音樂會","none",false,"票價 500–1,500 元・OPENTIX 售票中","雙胞胎打擊樂家簡任廷、簡任佑，含台灣民謠選輯，錄影場。","https://www.wekengo.tw/event/CPWCSr/shuang-zi-er-chong-zou-chu-xin","演出資訊")],
+"2027-01-18":[D("華德福冬季營隊（五天全日營）",9,16,"1/18–1/22 09:00–16:00・可延托至 17:30","五芒星星親子共學園（三星鄉安農九路 560 號）","寒假營隊","core",false,"6,500 元・兩人團報 12,000 元・限 10 人","國小一至四年級，圍爐共煮、室內手作與大自然體驗，已開放報名。","https://taiwanwaldorf.com/seasons.html","主辦單位官網")],
+"2027-01-19":[D("倫理與永續大專青年領袖營",9,17,"1/19–1/21 三天兩夜","頭城鎮北關農場","青年營隊","none",true,"免費・全國大專院校學生","自然生態體驗、企業倫理與談判溝通，即日起開放免費報名，截止日以主辦公告為準。","https://www.cna.com.tw/business/chinese/452083","中央社訊息")],
+"2027-01-21":[D("eye上大自然兒童生態冬令營・頭城農場梯",9,17,"1/21–1/22 兩天一夜（另有 1/25–29、2/1–3 梯次）","頭城農場（頭城鎮）","寒假營隊","core",false,"費用依梯次・部分梯次已額滿","國小一至六年級，已開放線上報名、各梯次上課前 5 天截止，繳費成功才確保名額。","https://camps.asia/zh-tw/taiwan/winter-camps/yilan/","營隊整理")],
+"2027-01-23":[D("金喇叭銅管樂團《卡通大冒險 2.0》親子音樂會",14.5,16.5,"14:30–16:30（約 120 分鐘含中場）","宜蘭演藝廳（宜蘭市中山路二段 482 號）","親子劇場","core",false,"票價 300–1,200 元・12/31 前早鳥 7 折","卡通旋律加賓果分隊競賽，全家一起當冒險隊員，OPENTIX 售票中。","https://www.opentix.life/event/2125435012744892417","OPENTIX 售票頁")],
+"2027-01-25":[D("KEEPLAYING 冬令營・宜蘭休閒農場梯",9,17,"1/25–1/29（另有 1/21–22、2/1–3 梯次）","冬山鄉梅花湖休閒農場","寒假營隊","core",false,"宜蘭 2 天 5,200 元起","過夜營隊，依梯次招收幼兒園大班至國小高年級，已開放報名。","https://camps.asia/zh-tw/taiwan/winter-camps/yilan/","營隊整理"),
+D("峯云冬令營・宜蘭文化生態探索營",9,17,"1/21–1/22 及 2/1–2/3 梯次","礁溪鄉中冠礁溪溫泉飯店","寒假營隊","core",false,"2 天 8,250 元・3 天 12,800 元","國小二年級至國二，過夜營隊已開放預約報名。","https://camps.asia/zh-tw/taiwan/winter-camps/yilan/","營隊整理")],
+"2027-01-27":[D("寒假林場小學堂「魚類偵探社」",9.5,17,"1/27–1/29 09:30–17:00（週五 08:30 出發）","羅東林業文化園區、雙連埤（羅東鎮中正北路 118 號）","寒假營隊","core",false,"3,800 元／人・限 32 人・報名至 1/20 截止","國小三至六年級三天不過夜，貯木池魚類調查、魚拓與食魚教育，台灣山林悠遊網線上報名。","https://recreation.forest.gov.tw/Education/Course?Id=LD-B1601","台灣山林悠遊網報名")],
+"2027-02-20":[D("元宵節・礁溪溫泉燈花季最後週末",17,23,"17:00–23:00 亮燈（燈花季到 2/21）","礁溪湯圍溝溫泉公園","節慶","family",true,"免費","元宵節賞燈，縣議會纏花燈區同樣展到 2/21，把握最後週末。","https://happenhere.tw/taiwan/lantern-festival/","燈會整理")]
+
 };
 
 var calByDate={};
@@ -1038,7 +1051,7 @@ var box=document.getElementById("calDay");
 if(!list.length){
 var near=calNearestKey(k);
 box.innerHTML='<h3>'+title+'</h3><p class="sub">這天目前沒有收錄活動。</p>'+
-'<div class="cal-empty"><p>這天目前沒有收錄活動。目前每日收錄到 2027 年 1 月 6 日，每 2 天更新往後滾動；收錄範圍外的日期會在更新後補上。</p>'+
+'<div class="cal-empty"><p>這天目前沒有收錄活動。目前收錄到 2027 年 2 月 20 日，遠期以已開放報名活動為主、每 2 天更新補齊；收錄範圍外的日期會在更新後補上。</p>'+
 '<button type="button" id="calEmptyJump" data-date="'+near+'">跳到 '+calDateLabel(near)+' 看活動</button></div>';
 document.getElementById("calEmptyJump").addEventListener("click",function(){
 selectCalDate(this.getAttribute("data-date"));
