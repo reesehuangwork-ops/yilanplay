@@ -283,6 +283,10 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 @media print{.ev-more{display:contents!important}.ev-toggle{display:none!important}}
 .social{display:flex;gap:10px;align-items:center}.social a{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;text-decoration:none;color:#123;font-weight:700;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}.social svg{width:22px;height:22px}.social-foot{justify-content:center;margin:14px 0}
 .save-desk{text-align:center;margin:18px 0}.save-desk button{background:#e9742f;color:#fff;border:0;border-radius:999px;padding:12px 28px;font-size:1.05rem;font-weight:900;cursor:pointer}.save-desk p{color:#567;margin:8px 0 0}.save-steps{display:none;max-width:520px;margin:12px auto 0;text-align:left;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.share-btn{align-self:flex-start;margin-top:8px;border:2px solid var(--orange);background:var(--surface);color:var(--orange);border-radius:999px;padding:6px 18px;font-weight:900;font-size:.9rem;min-height:40px;font-family:inherit;cursor:pointer}
+.share-btn:active{background:var(--orange);color:#fff}
+.pick .share-btn{background:rgba(255,255,255,.92)}
+@media print{.share-btn{display:none!important}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"宜蘭去哪玩","alternateName":"宜蘭去哪玩(活動彙整板)","url":"https://yilanplay.tw/","inLanguage":"zh-Hant","description":"宜蘭每日活動、週末假日精選與親子活動彙整，點行事曆日期看當天活動。","publisher":{"@type":"Person","name":"郭小露"}}
@@ -345,11 +349,13 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 <div class="when">12/26（六）11:00 起・礁溪溫泉公園</div>
 <h3>蘭城暴動 LanTownRiot：礁溪龐克復興 Vol.2</h3>
 <p>佛光大學熱音社主辦，八十八顆芭樂籽、胖虎、BB彈等樂團加學生團體接力演出。單人票 1,000 元、雙人票 1,800 元、現場票 1,200 元，購票與時程以主辦公告為準。</p>
+<button type="button" class="share-btn" data-share-title="%E8%98%AD%E5%9F%8E%E6%9A%B4%E5%8B%95%20LanTownRiot%EF%BC%9A%E7%A4%81%E6%BA%AA%E9%BE%90%E5%85%8B%E5%BE%A9%E8%88%88%20Vol.2" data-share-text="%E6%88%91%E7%9C%8B%E5%88%B0%E9%80%99%E5%80%8B%E6%B4%BB%E5%8B%95%EF%BC%9A%E8%98%AD%E5%9F%8E%E6%9A%B4%E5%8B%95%20LanTownRiot%EF%BC%9A%E7%A4%81%E6%BA%AA%E9%BE%90%E5%85%8B%E5%BE%A9%E8%88%88%20Vol.2%0A%F0%9F%93%85%2012%2F26%EF%BC%88%E5%85%AD%EF%BC%8911%3A00%20%E8%B5%B7%0A%F0%9F%93%8D%20%E7%A4%81%E6%BA%AA%E6%BA%AB%E6%B3%89%E5%85%AC%E5%9C%92%EF%BC%88%E7%A4%81%E6%BA%AA%EF%BC%89%0A%F0%9F%92%B0%20%E5%96%AE%E4%BA%BA%E7%A5%A8%201%2C000%20%E5%85%83%E3%80%81%E9%9B%99%E4%BA%BA%E7%A5%A8%201%2C800%20%E5%85%83%E3%80%81%E7%8F%BE%E5%A0%B4%E7%A5%A8%201%2C200%20%E5%85%83%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A%2F%2Fyilanplay.tw%2F" aria-label="分享這個活動">分享</button>
 </article>
 <article class="pick sun">
 <div class="when">12/27（日）10:30、15:00・宜蘭演藝廳</div>
 <h3>米特動物樂園《Do Re Mi 喜咧兜？》</h3>
 <p>臺語親子音樂劇，動物樂手現場演奏，建議 2–10 歲。票價 600–2,000 元，OPENTIX 售票，熱門場次先買票。</p>
+<button type="button" class="share-btn" data-share-title="%E7%B1%B3%E7%89%B9%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92%E3%80%8ADo%20Re%20Mi%20%E5%96%9C%E5%92%A7%E5%85%9C%EF%BC%9F%E3%80%8B" data-share-text="%E6%88%91%E7%9C%8B%E5%88%B0%E9%80%99%E5%80%8B%E6%B4%BB%E5%8B%95%EF%BC%9A%E7%B1%B3%E7%89%B9%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92%E3%80%8ADo%20Re%20Mi%20%E5%96%9C%E5%92%A7%E5%85%9C%EF%BC%9F%E3%80%8B%0A%F0%9F%93%85%2012%2F27%EF%BC%88%E6%97%A5%EF%BC%8910%3A30%E3%80%8115%3A00%0A%F0%9F%93%8D%20%E5%AE%9C%E8%98%AD%E6%BC%94%E8%97%9D%E5%BB%B3%EF%BC%88%E5%AE%9C%E8%98%AD%E5%B8%82%EF%BC%89%0A%F0%9F%92%B0%20%E7%A5%A8%E5%83%B9%20600%E2%80%932%2C000%20%E5%85%83%E3%83%BBOPENTIX%20%E5%94%AE%E7%A5%A8%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A%2F%2Fyilanplay.tw%2F" aria-label="分享這個活動">分享</button>
 </article>
 </div>
 <div class="alert">⚠ <b>先報名提醒：</b>縣立圖書館「蘭來講台語」親子 DIY 每場限 30 組，線上報名到 12/24 中午截止（現場另留 15 組）；傳藝縣民日 12/25–27 是 12 月最後一梯，設籍宜蘭或身分證 G 開頭持證免費入園。</div>
@@ -694,6 +700,47 @@ function dayLabel(e){var m={fri:"12/25（五）行憲紀念日",sat:"12/26（六
 function cleanTime(e){
 return e.time.replace(/^12\/25–12\/27\s*/,"").replace(/^12\/25（五）、12\/26（六）\s*/,"").replace(/^12\/26（六）\s*/,"").replace(/^12\/27（日）\s*/,"");
 }
+
+/* per-card share: native share sheet, fallback copy text */
+function shareTextFor(title,dateTime,place,area,fee){
+var placeLine=place+((area&&place.indexOf(area)<0)?"（"+area+"）":"");
+return "我看到這個活動："+title+"\n📅 "+dateTime+"\n📍 "+placeLine+"\n💰 "+fee+"\n更多宜蘭活動：https://yilanplay.tw/";
+}
+function shareBtnHtml(title,dateTime,place,area,fee){
+var text=shareTextFor(title,dateTime,place,area,fee);
+return '<button type="button" class="share-btn" data-share-title="'+encodeURIComponent(title)+'" data-share-text="'+encodeURIComponent(text)+'" aria-label="分享這個活動">分享</button>';
+}
+document.addEventListener("click",function(ev){
+var btn=ev.target.closest?ev.target.closest(".share-btn"):null;
+if(!btn)return;
+var title=decodeURIComponent(btn.getAttribute("data-share-title")||"");
+var text=decodeURIComponent(btn.getAttribute("data-share-text")||"");
+function trackShare(method){if(typeof gtag==="function")gtag("event","card_share",{activity_name:title.slice(0,100),method:method});}
+function copied(){
+trackShare("copy");
+btn.textContent="已複製，貼上就能分享";
+setTimeout(function(){btn.textContent="分享"},2600);
+}
+function copyFallback(){
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(copied,function(){legacyCopy()});
+}else legacyCopy();
+}
+function legacyCopy(){
+var ta=document.createElement("textarea");
+ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+document.body.appendChild(ta);ta.focus();ta.select();
+try{document.execCommand("copy");copied();}
+catch(e){btn.textContent="複製失敗，請長按選取文字";}
+document.body.removeChild(ta);
+}
+if(navigator.share){
+navigator.share({title:title,text:text}).then(function(){trackShare("native")},function(err){
+if(err&&err.name==="AbortError")return;
+copyFallback();
+});
+}else copyFallback();
+});
 function cardHtml(e,occ){
 var badges=(occ&&occ.dateLabel)
 ?'<span class="badge'+(occ.holiday?' holiday':'')+'">'+occ.dateLabel+(occ.holiday?'・'+occ.holidayName:'')+'</span><span class="badge">'+e.cat+'</span>'
@@ -705,7 +752,8 @@ if(e.fb)badges+='<span class="badge fb">Facebook 新增</span>';
 return '<article class="ev'+(e.kids==="core"?' is-kids':'')+'"><div class="badges">'+badges+'</div>'+
 '<h3>'+e.title+'</h3><div class="meta">'+((occ&&occ.dateLabel)?cleanTime(e):e.time)+'<br>'+e.place+'</div>'+
 '<p>'+e.desc+'</p><div class="note">費用：'+e.fee+(e.note?'<br>'+e.note:'')+'</div>'+
-(e.reg?'<a class="src" href="'+e.reg+'" target="_blank" rel="noopener">'+(e.regName||"立即報名")+' ↗</a><br>':"")+'<a class="src" href="'+e.src+'" target="_blank" rel="noopener">來源：'+e.srcName+' ↗</a></article>';
+(e.reg?'<a class="src" href="'+e.reg+'" target="_blank" rel="noopener">'+(e.regName||"立即報名")+' ↗</a><br>':"")+'<a class="src" href="'+e.src+'" target="_blank" rel="noopener">來源：'+e.srcName+' ↗</a>'+
+shareBtnHtml(e.title,((occ&&occ.dateLabel)?occ.dateLabel+" "+cleanTime(e):dayLabel(e)+" "+cleanTime(e)),e.place,e.area,e.fee)+'</article>';
 }
 var kidsEvents=EVENTS.filter(function(e){return e.kids==="core"});
 var kidsAreas=[];kidsEvents.forEach(function(e){var a=e.area||"其他";if(kidsAreas.indexOf(a)<0)kidsAreas.push(a)});
@@ -1002,7 +1050,8 @@ if(e.free)badges+='<span class="badge free">免費</span>';
 return head+'<article class="ev camp-card'+(groupIdx>0?' camp-hidden':'')+(e.kids==="core"?' is-kids':'')+'" data-camp-group="'+groupIdx+'"><div class="badges">'+badges+'</div>'+
 '<h3>'+e.title+'</h3><div class="meta">'+e.time+'<br>'+e.place+'</div>'+
 '<p>'+e.desc+'</p><div class="note">費用：'+e.fee+'<br>報名：'+dl+'</div>'+
-'<a class="src" href="'+e.src+'" target="_blank" rel="noopener">報名／來源：'+e.srcName+' ↗</a></article>';
+'<a class="src" href="'+e.src+'" target="_blank" rel="noopener">報名／來源：'+e.srcName+' ↗</a>'+
+shareBtnHtml(e.title,e.time,e.place,areaOf(e),e.fee)+'</article>';
 }).join("");
 document.querySelectorAll(".camp-age-head").forEach(function(btn){
 btn.addEventListener("click",function(){
@@ -1111,7 +1160,7 @@ html+='<button type="button" class="cal-cell'+off+(k===calTodayKey?" today":"")+
 }
 document.getElementById("calGrid").innerHTML=html;
 }
-function calEvHtml(e){
+function calEvHtml(e,k){
 var badges='<span class="badge">'+e.cat+'</span>';
 if(e.kids==="core")badges+='<span class="badge kids">親子首選</span>';
 if(e.kids==="family")badges+='<span class="badge family">親子友善</span>';
@@ -1122,7 +1171,8 @@ return '<article class="cal-ev'+(e.kids==="core"?' is-kids':'')+'">'+
 '<div class="t">'+e.time+'</div><h4>'+e.title+'</h4>'+
 '<p class="m">'+e.place+'</p>'+(e.desc?'<p class="m">'+e.desc+'</p>':'')+'<div class="badges">'+badges+'</div>'+
 '<p class="fee">費用：'+e.fee+(e.note?'<br>'+e.note:'')+'</p>'+
-(e.reg?'<a class="src" href="'+e.reg+'" target="_blank" rel="noopener">'+(e.regName||"立即報名")+' ↗</a><br>':"")+'<a class="src" href="'+e.src+'" target="_blank" rel="noopener">來源：'+e.srcName+' ↗</a></article>';
+(e.reg?'<a class="src" href="'+e.reg+'" target="_blank" rel="noopener">'+(e.regName||"立即報名")+' ↗</a><br>':"")+'<a class="src" href="'+e.src+'" target="_blank" rel="noopener">來源：'+e.srcName+' ↗</a>'+
+shareBtnHtml(e.title,(k?calDateLabel(k)+" ":"")+(e.days?cleanTime(e):e.time),e.place,areaOf(e),e.fee)+'</article>';
 }
 function areaOf(e){if(e.area)return e.area;
 var t=(e.place||"")+" "+(e.title||"");
@@ -1150,7 +1200,7 @@ var AREA_ORDER=["頭城","礁溪","宜蘭市","壯圍","員山","五結","羅東
 var areas=[];list.forEach(function(e){var a=areaOf(e);if(areas.indexOf(a)<0)areas.push(a)});
 areas.sort(function(a,b){var ia=AREA_ORDER.indexOf(a),ib=AREA_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
 var grouped=areas.map(function(a){var items=list.filter(function(e){return areaOf(e)===a});
-return '<h4 class="cal-area">'+a+'（'+items.length+' 場）</h4><div class="cal-list">'+items.map(calEvHtml).join("")+'</div>'}).join("");
+return '<h4 class="cal-area">'+a+'（'+items.length+' 場）</h4><div class="cal-list">'+items.map(function(e){return calEvHtml(e,k)}).join("")+'</div>'}).join("");
 box.innerHTML='<h3>'+title+'・共 '+list.length+' 場</h3>'+
 '<p class="sub">依區域分組，組內依開始時間排序'+(kidsCount?'，其中親子首選 '+kidsCount+' 場（橘框）':'')+'；出發前請再確認主辦單位公告。</p>'+grouped;
 }
@@ -1337,7 +1387,7 @@ function toggle(card){
 }
 document.addEventListener('click',function(ev){
   if(!window.matchMedia('(max-width:720px)').matches)return;
-  if(ev.target.closest('a,input,label,textarea,select'))return;
+  if(ev.target.closest('a,input,label,textarea,select,.share-btn'))return;
   var btn=ev.target.closest('.ev-toggle');
   var card=ev.target.closest('.collapsible');
   if(!card)return;
