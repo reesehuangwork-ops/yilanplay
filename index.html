@@ -381,7 +381,7 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 
 <section class="camp-zone" aria-labelledby="h-camps">
 <h2 id="h-camps">寒假營隊專區｜限額營隊先報名</h2>
-<p class="lead"><strong>2027 年 1 月 18 日至 2 月 3 日</strong>寒假期間，已開放報名的營隊集中在這裡，共 <span id="campCount">12</span> 個，依開始日期排序。多數營隊限額、額滿就關，<strong>限額營隊先報名</strong>：早鳥和截止日寫在每張卡上，點連結直接報名。</p>
+<p class="lead"><strong>2027 年 1 月 18 日至 2 月 3 日</strong>寒假期間，已開放報名的營隊集中在這裡，共 <span id="campCount">12</span> 個，<strong>依適齡由小到大分組、同年紀再依開始日期排序</strong>，每張卡都標適齡。多數營隊限額、額滿就關，<strong>限額營隊先報名</strong>：早鳥和截止日寫在每張卡上，點連結直接報名。</p>
 <div class="kids-grid" id="campGrid"></div>
 </section>
 
@@ -977,17 +977,22 @@ camps.push({date:k,ev:e});
 });
 });
 function campStart(c){var m=c.ev.time.match(/(\d+)\/(\d+)/);return m?("2027-"+("0"+m[1]).slice(-2)+"-"+("0"+m[2]).slice(-2)):c.date}
-camps.sort(function(a,b){var x=campStart(a),y=campStart(b);return x<y?-1:(x>y?1:((a.ev.start||99)-(b.ev.start||99)))});
+var ages={"KEEPLAYING":[0,"幼兒園大班起","幼兒園大班至國小高年級"],"華德福":[1,"國小一年級起","國小一至四年級"],"生態冬令營":[1,"國小一年級起","國小一至六年級"],"河馬":[1,"國小一年級起","國小一至六年級"],"全球愛":[1,"國小一年級起","國小一至六年級"],"救國團":[1,"國小一年級起","國小一至六年級"],"峯云":[2,"國小二年級起","國小二年級至國二"],"魚類偵探社":[3,"國小三年級起","國小三至六年級"],"雙語營":[7,"國中","國中生"],"走進資優班":[8,"國中","國二、國三"]};
+function campAge(c){var r=[99,"適齡需確認","適齡需確認（以主辦公告為準）"];Object.keys(ages).forEach(function(k){if(c.ev.title.indexOf(k)>=0)r=ages[k]});return r}
+camps.sort(function(a,b){var d=campAge(a)[0]-campAge(b)[0];if(d)return d;var x=campStart(a),y=campStart(b);return x<y?-1:(x>y?1:((a.ev.start||99)-(b.ev.start||99)))});
 document.getElementById("campCount").textContent=camps.length;
+var lastGroup="";
 document.getElementById("campGrid").innerHTML=camps.map(function(c){
+var age=campAge(c),head="";
+if(age[1]!==lastGroup){lastGroup=age[1];head='<div class="kids-area">'+age[1]+'</div>'}
 var e=c.ev,d=parseKey(c.date);
 var tm=e.time.match(/(\d+)\/(\d+)/);var label=(tm?tm[1]+"/"+tm[2]+" 起":(d.getMonth()+1)+"/"+d.getDate()+"（"+WEEK_NAMES[d.getDay()]+"）起");
 var dl="以主辦公告為準";
 Object.keys(deadlines).forEach(function(key){if(e.title.indexOf(key)>=0)dl=deadlines[key]});
-var badges='<span class="badge">'+label+'</span><span class="badge">寒假營隊</span>';
+var badges='<span class="badge">'+label+'</span><span class="badge">寒假營隊</span><span class="badge kids">適齡：'+age[2]+'</span>';
 if(e.kids==="core")badges+='<span class="badge kids">親子首選</span>';
 if(e.free)badges+='<span class="badge free">免費</span>';
-return '<article class="ev'+(e.kids==="core"?' is-kids':'')+'"><div class="badges">'+badges+'</div>'+
+return head+'<article class="ev'+(e.kids==="core"?' is-kids':'')+'"><div class="badges">'+badges+'</div>'+
 '<h3>'+e.title+'</h3><div class="meta">'+e.time+'<br>'+e.place+'</div>'+
 '<p>'+e.desc+'</p><div class="note">費用：'+e.fee+'<br>報名：'+dl+'</div>'+
 '<a class="src" href="'+e.src+'" target="_blank" rel="noopener">報名／來源：'+e.srcName+' ↗</a></article>';
