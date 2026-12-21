@@ -679,12 +679,14 @@ return e.time.replace(/^12\/25–12\/27\s*/,"").replace(/^12\/25（五）、12\/
 }
 
 /* per-card share: native share sheet, fallback copy text */
-function shareTextFor(title,dateTime,place,area,fee){
+function shareTextFor(title,dateTime,place,area,fee,extra){
 var placeLine=place+((area&&place.indexOf(area)<0)?"（"+area+"）":"");
-return "我看到這個活動："+title+"\n📅 "+dateTime+"\n📍 "+placeLine+"\n💰 "+fee+"\n更多宜蘭活動：https://yilanplay.tw/";
+return "我看到這個活動："+title+"\n📅 "+dateTime+(extra&&extra.age?"\n🧒 適齡："+extra.age:"")+"\n📍 "+placeLine+"\n💰 "+fee+(extra&&extra.deadline?"\n⏰ "+extra.deadline:"")+"\n更多宜蘭活動：https://yilanplay.tw/";
 }
-function shareBtnHtml(title,dateTime,place,area,fee){
-var text=shareTextFor(title,dateTime,place,area,fee);
+var SHARE_DEADLINES={"蘭來講台語":"線上報名到 12/24 中午，現場另留 15 組"};
+function shareBtnHtml(title,dateTime,place,area,fee,extra){
+if(!extra){Object.keys(SHARE_DEADLINES).forEach(function(k){if(title.indexOf(k)>=0)extra={deadline:SHARE_DEADLINES[k]}})}
+var text=shareTextFor(title,dateTime,place,area,fee,extra);
 return '<button type="button" class="share-btn" data-share-title="'+encodeURIComponent(title)+'" data-share-text="'+encodeURIComponent(text)+'" aria-label="跟朋友分享這個活動">跟朋友分享這個活動</button>';
 }
 document.addEventListener("click",function(ev){
@@ -1029,7 +1031,7 @@ return head+'<article class="ev camp-card'+(groupIdx>0?' camp-hidden':'')+(e.kid
 '<h3>'+e.title+'</h3><div class="meta">'+e.time+'<br>'+e.place+'</div>'+
 '<p>'+e.desc+'</p><div class="note">費用：'+e.fee+'<br>報名：'+dl+'</div>'+
 '<a class="src" href="'+e.src+'" target="_blank" rel="noopener">報名／來源：'+e.srcName+' ↗</a>'+
-shareBtnHtml(e.title,e.time,e.place,areaOf(e),e.fee)+'</article>';
+shareBtnHtml(e.title,e.time,e.place,areaOf(e),e.fee,{age:age[2],deadline:dl})+'</article>';
 }).join("");
 document.querySelectorAll(".camp-age-head").forEach(function(btn){
 btn.addEventListener("click",function(){
