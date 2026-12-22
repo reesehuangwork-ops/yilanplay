@@ -38,6 +38,8 @@
         entry={entry_source:'threads',entry_medium:'social'};
       }else if(/(^|\.)line\.me$/.test(host)||/(^|\.)line\.app$/.test(host)||host.indexOf('line')===0){
         entry={entry_source:'line',entry_medium:'share'};
+      }else if(/(^|\.)(chatgpt\.com|perplexity\.ai|claude\.ai)$/.test(host)||host==='gemini.google.com'){
+        entry={entry_source:'ai',entry_medium:'ai'};
       }else if(/(^|\.)google\./.test(host)){
         entry={entry_source:'google',entry_medium:'organic'};
       }else if(/(^|\.)bing\.com$/.test(host)){
