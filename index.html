@@ -343,7 +343,13 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 .pick.expanded .ev-toggle{background:rgba(255,255,255,.92);color:var(--night)}
 }
 @media print{.ev-more{display:contents!important}.ev-toggle{display:none!important}}
-.social{display:flex;gap:10px;align-items:center}.social a{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;text-decoration:none;color:#123;font-weight:700;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}.social svg{width:22px;height:22px}.social-foot{justify-content:center;margin:14px 0}
+.social{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:0;border-radius:999px;padding:8px 16px;color:#123;font-weight:900;font-size:.95rem;box-shadow:0 2px 8px rgba(0,0,0,.18);min-height:40px}
+.lang-btn:active{background:#ffe9d2}
+#google_translate_element{display:none}
+.goog-te-banner-frame{display:none!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}.social a{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;text-decoration:none;color:#123;font-weight:700;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}.social svg{width:22px;height:22px}.social-foot{justify-content:center;margin:14px 0}
 .save-desk{text-align:center;margin:18px 0}.save-desk button{background:#e9742f;color:#fff;border:0;border-radius:999px;padding:12px 28px;font-size:1.05rem;font-weight:900;cursor:pointer}.save-desk p{color:#567;margin:8px 0 0}.save-steps{display:none;max-width:520px;margin:12px auto 0;text-align:left;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .share-btn{align-self:stretch;width:100%;text-align:center;margin-top:8px;border:2px solid var(--orange);background:var(--surface);color:var(--orange);border-radius:999px;padding:6px 18px;font-weight:900;font-size:.9rem;min-height:40px;font-family:inherit;cursor:pointer}
 .share-btn:active{background:var(--orange);color:#fff}
@@ -366,7 +372,7 @@ border:2px solid var(--teal);border-radius:999px;background:var(--surface);color
 <div class="hero-shade"></div>
 <div class="hero-text"><div class="hero-inner">
 <h1>宜蘭去哪玩？</h1>
-<p class="hero-sub">每日活動 × 週末假日精選 × 親子專區</p><div class="social"><a href="https://www.instagram.com/yilanplay.tw" target="_blank" rel="noopener" aria-label="Instagram @yilanplay.tw"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="igg" x1="0" y1="24" x2="24" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igg)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" stroke="url(#igg)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.5" fill="#d62976"/></svg>IG</a><a href="https://www.threads.com/@yilanplay.tw" target="_blank" rel="noopener" aria-label="Threads @yilanplay.tw"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><text x="12" y="16.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial">@</text></svg>Threads</a></div>
+<p class="hero-sub">每日活動 × 週末假日精選 × 親子專區</p><div class="social"><a href="https://www.instagram.com/yilanplay.tw" target="_blank" rel="noopener" aria-label="Instagram @yilanplay.tw"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="igg" x1="0" y1="24" x2="24" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igg)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" stroke="url(#igg)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.5" fill="#d62976"/></svg>IG</a><a href="https://www.threads.com/@yilanplay.tw" target="_blank" rel="noopener" aria-label="Threads @yilanplay.tw"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><text x="12" y="16.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial">@</text></svg>Threads</a><button type="button" class="lang-btn notranslate" id="langBtn" aria-label="Switch language">🌐 EN</button></div><div id="google_translate_element" aria-hidden="true"></div>
 <p class="hero-note">資料整理於 2026 年 12 月 22 日，含 Facebook 公開貼文新增活動；出發前請再確認主辦單位公告，報名、名額與票價以各活動頁面為準，戶外活動遇雨可能調整。</p>
 </div></div>
 </header>
@@ -1577,6 +1583,40 @@ document.addEventListener('change',function(ev){
     track('share_select',{activity_name:lab?lab.textContent.trim().slice(0,100):'',checked:ev.target.checked});
   }
 });
+})();
+</script>
+<script>
+/* 英文切換快速版：Google Translate 整頁自動翻譯，cookie 記住選擇 */
+(function(){
+  function getCookie(n){var m=document.cookie.match(new RegExp('(^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[2]):'';}
+  function setCookie(v){
+    var exp=v?'':'expires=Thu, 01 Jan 1970 00:00:00 GMT; ';
+    document.cookie='googtrans='+v+'; '+exp+'path=/';
+    document.cookie='googtrans='+v+'; '+exp+'path=/; domain=.'+location.hostname.replace(/^www\./,'');
+  }
+  var isEn=getCookie('googtrans').indexOf('/en')>-1;
+  var btn=document.getElementById('langBtn');
+  if(btn) btn.textContent=isEn?'🌐 中文':'🌐 EN';
+  if(isEn){
+    document.documentElement.lang='en';
+    window.googleTranslateElementInit=function(){
+      new google.translate.TranslateElement({pageLanguage:'zh-TW',includedLanguages:'en,zh-TW',autoDisplay:false},'google_translate_element');
+    };
+    var sc=document.createElement('script');
+    sc.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    document.head.appendChild(sc);
+  }
+  try{
+    var y=sessionStorage.getItem('yilanplay_lang_scroll');
+    if(y!==null){sessionStorage.removeItem('yilanplay_lang_scroll');window.scrollTo(0,parseInt(y,10)||0);}
+  }catch(e){}
+  if(btn) btn.addEventListener('click',function(){
+    var to=isEn?'zh-TW':'en';
+    if(window.gtag) gtag('event','language_click',window.__yilanEntryParams?window.__yilanEntryParams({language:to}):{language:to});
+    try{sessionStorage.setItem('yilanplay_lang_scroll',String(window.scrollY||0));}catch(e){}
+    setCookie(isEn?'':'/zh-TW/en');
+    setTimeout(function(){location.reload();},150);
+  });
 })();
 </script>
 </body>
