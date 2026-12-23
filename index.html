@@ -1307,7 +1307,7 @@ DAILY_SPECIALS["2027-02-13"]=(DAILY_SPECIALS["2027-02-13"]||[]).concat([D("《�
 DAILY_SPECIALS["2027-02-21"]=(DAILY_SPECIALS["2027-02-21"]||[]).concat([D("礁溪溫泉燈花季・最後一天",17,23,"17:00–23:00 亮燈（燈花季 2/21 結束）","礁溪湯圍溝溫泉公園","節慶","family",true,"免費","溫泉燈花季閉幕日，把握最後一晚賞燈泡腳；縣議會纏花燈區同樣展到 2/21。","https://www.e-land.gov.tw/News_Content.aspx?n=2720&s=413171","宜蘭縣政府公告",false,false)]);
 
 /* 2026-12-23 addition: 失親兒基金會利澤簡冬令營 */
-DAILY_SPECIALS["2027-02-01"]=(DAILY_SPECIALS["2027-02-01"]||[]).concat([D("失親兒基金會利澤簡冬令營",null,null,"2/1–2/3 三天・國小班／國中班","五結鄉利澤簡活動中心","寒假營隊","core",false,"5,000 元・早鳥 4,500 元（12/31 前）・限 20 人","攀岩、垂降、滑索、走繩、藝術與營火，分國小班與國中班；適齡下限需確認，以主辦公告為準。報名至 2027/1/25。","https://www.threads.com/@opkdream/post/DhPo_ZAo_yL","主辦單位 Threads 貼文（失親兒基金會）",false,false)]);
+DAILY_SPECIALS["2027-02-01"]=(DAILY_SPECIALS["2027-02-01"]||[]).concat([D("失親兒基金會利澤簡冬令營",null,null,"2/1–2/3 三天・國小班／國中班","五結鄉利澤簡活動中心","寒假營隊","core",false,"5,000 元・早鳥 4,500 元（12/31 前）・限 20 人","攀岩、垂降、滑索、走繩、藝術與營火，招生對象國小班／國中班。報名至 2027/1/25。","https://www.threads.com/@opkdream/post/DhPo_ZAo_yL","主辦單位 Threads 貼文（失親兒基金會）",false,false)]);
 
 /* winter camp section: collect camps already in DAILY_SPECIALS, dedupe by title, sort by date */
 (function(){
@@ -1321,7 +1321,7 @@ camps.push({date:k,ev:e});
 });
 });
 function campStart(c){var m=c.ev.time.match(/(\d+)\/(\d+)/);return m?("2027-"+("0"+m[1]).slice(-2)+"-"+("0"+m[2]).slice(-2)):c.date}
-var ages={"KEEPLAYING":[0,"幼兒園大班起","幼兒園大班至國小高年級"],"華德福":[1,"國小一年級起","國小一至四年級"],"生態冬令營":[1,"國小一年級起","國小一至六年級"],"河馬":[1,"國小一年級起","國小一至六年級"],"全球愛":[1,"國小一年級起","國小一至六年級"],"救國團":[1,"國小一年級起","國小一至六年級"],"峯云":[2,"國小二年級起","國小二年級至國二"],"魚類偵探社":[3,"國小三年級起","國小三至六年級"],"雙語營":[7,"國中","國中生"],"走進資優班":[8,"國中","國二、國三"],"今日宜創":[1.5,"國小至國中","國小至國中（主辦標籤，未分年級）"]};
+var ages={"KEEPLAYING":[0,"幼兒園大班起","幼兒園大班至國小高年級"],"華德福":[1,"國小一年級起","國小一至四年級"],"生態冬令營":[1,"國小一年級起","國小一至六年級"],"河馬":[1,"國小一年級起","國小一至六年級"],"全球愛":[1,"國小一年級起","國小一至六年級"],"救國團":[1,"國小一年級起","國小一至六年級"],"峯云":[2,"國小二年級起","國小二年級至國二"],"魚類偵探社":[3,"國小三年級起","國小三至六年級"],"雙語營":[7,"國中","國中生"],"走進資優班":[8,"國中","國二、國三"],"今日宜創":[1.5,"國小至國中","國小至國中（主辦標籤，未分年級）"],"利澤簡":[1.5,"國小至國中","國小班／國中班"]};
 function campAge(c){var r=[99,"適齡需確認","適齡需確認（以主辦公告為準）"];Object.keys(ages).forEach(function(k){if(c.ev.title.indexOf(k)>=0)r=ages[k]});return r}
 camps.sort(function(a,b){var d=campAge(a)[0]-campAge(b)[0];if(d)return d;var x=campStart(a),y=campStart(b);return x<y?-1:(x>y?1:((a.ev.start||99)-(b.ev.start||99)))});
 document.getElementById("campCount").textContent=camps.length;
