@@ -109,6 +109,35 @@ a{color:var(--teal)}
 .cal-filter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .cal-filter button{border:2px solid var(--teal);background:var(--surface);color:var(--teal);border-radius:999px;padding:4px 16px;font-weight:900}
 .cal-filter button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.cal-filter button{min-height:44px;padding:6px 16px}
+.area-jump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.area-jump button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:4px 14px;font-weight:700;min-height:40px}
+.area-jump button:active{background:var(--orange-soft)}
+.badge.limited{background:var(--red);color:#fff;border-color:var(--red)}
+.badge.confirm{background:#fff3cd;color:#7a5b00;border-color:#e3c565}
+.badge.full{background:#6c757d;color:#fff;border-color:#6c757d}
+.ev.is-full,.cal-ev.is-full{background:#f1f3f4;opacity:.72}
+.ev.is-full h3,.cal-ev.is-full h4{color:var(--muted)}
+.map-link{font-size:.82rem;font-weight:900;white-space:nowrap;text-decoration:none;border:1px solid var(--teal);border-radius:999px;padding:2px 10px;margin-left:6px;display:inline-block;vertical-align:middle}
+.card-actions{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+.card-actions .share-btn{flex:1;margin-top:0}
+.gcal-btn{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--teal);color:var(--teal);background:var(--surface);border-radius:999px;padding:6px 16px;font-weight:900;font-size:.9rem;text-decoration:none;white-space:nowrap;min-height:40px}
+.gcal-btn:active{background:var(--teal);color:#fff}
+button.stat{font:inherit;cursor:pointer;width:100%}
+button.stat:active{transform:scale(.98)}
+.stat .tap{display:block;font-size:.72rem;color:var(--teal);font-weight:900;margin-top:2px}
+.line-btn{display:inline-flex;align-items:center;justify-content:center;background:#06c755;color:#fff;border-radius:999px;padding:6px 16px;font-weight:900;font-size:.9rem;text-decoration:none;white-space:nowrap;min-height:40px}
+.card-actions{flex-wrap:wrap}.card-actions .share-btn{flex:1 1 150px}
+.share-btn{background:var(--orange)!important;color:#fff!important;box-shadow:0 3px 10px rgba(232,106,23,.35)}
+.follow-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:18px 0 0;padding:14px 16px;background:var(--night);color:#fff;border-radius:var(--radius);text-align:center}
+.follow-cta b{font-size:1.02rem}.follow-cta span{color:#cfe3dc;font-size:.9rem}
+.follow-cta a{background:#fff;color:#123;border-radius:999px;padding:8px 18px;font-weight:900;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.lazy-summary{margin-top:22px;background:var(--surface);border:2px solid var(--teal);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.lazy-summary h2{font-size:1.2rem}.lazy-summary ul{margin:8px 0;padding-left:20px;line-height:1.75}
+.lazy-summary .lazy-date{font-weight:900;color:var(--teal);margin-top:10px}
+.lazy-summary p{margin:8px 0 0;color:var(--muted);font-size:.9rem}
+.inapp-note{background:#fff3cd;border:1px solid #e3c565;border-radius:10px;padding:10px 12px;margin-bottom:10px;color:#5c4700;font-weight:700}
+@media print{.area-jump,.gcal-btn,.map-link,.line-btn{display:none!important}}
 
 /* hero */
 .hero{position:relative;border-radius:0 0 28px 28px;overflow:hidden;background:var(--night);color:#fff}
@@ -390,6 +419,7 @@ body{top:0!important}
 
 <div class="wrap">
 <div class="stats" id="stats"></div>
+<div class="follow-cta"><b>追蹤 @yilanplay.tw</b><span>每週四整理週末活動，親子特別列出，限額先提醒</span><a href="https://www.threads.com/@yilanplay.tw" target="_blank" rel="noopener" data-follow="threads">Threads 追蹤</a><a href="https://www.instagram.com/yilanplay.tw" target="_blank" rel="noopener" data-follow="instagram">Instagram 追蹤</a></div>
 
 <section aria-labelledby="h-cal">
 <h2 id="h-cal">行事曆｜點日期看當天活動</h2>
@@ -420,28 +450,31 @@ body{top:0!important}
 </div>
 </section>
 
+<section class="lazy-summary" aria-labelledby="h-lazy"><h2 id="h-lazy">📋 連假懶人包｜12/25–27 先看這張</h2><div id="lazySummary"></div><p>截圖存起來，或分享給朋友一起挑。詳細時間、地點、報名方式點行事曆日期看。</p></section>
 <section aria-labelledby="h-picks">
 <h2 id="h-picks">下週末兩大重頭戲</h2>
 <p class="lead">12/25 行憲紀念日連假三天：週六礁溪有龐克音樂祭，週日演藝廳有親子音樂劇，傳藝縣民日也是最後一梯。</p>
 <div class="picks">
 <article class="pick sat">
-<div class="when">12/26（六）11:00 起・礁溪溫泉公園</div>
+<div class="when">12/26（六）11:00 起・礁溪溫泉公園 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%20%E7%A4%81%E6%BA%AA%E6%BA%AB%E6%B3%89%E5%85%AC%E5%9C%92" target="_blank" rel="noopener">📍 導航</a></div>
 <h3>蘭城暴動 LanTownRiot：礁溪龐克復興 Vol.2</h3>
 <p>佛光大學熱音社主辦，八十八顆芭樂籽、胖虎、BB彈等樂團加學生團體接力演出。單人票 1,000 元、雙人票 1,800 元、現場票 1,200 元，購票與時程以主辦公告為準。</p>
-<button type="button" class="share-btn" data-share-title="%E8%98%AD%E5%9F%8E%E6%9A%B4%E5%8B%95%20LanTownRiot%EF%BC%9A%E7%A4%81%E6%BA%AA%E9%BE%90%E5%85%8B%E5%BE%A9%E8%88%88%20Vol.2" data-share-text="%E6%88%91%E7%9C%8B%E5%88%B0%E9%80%99%E5%80%8B%E6%B4%BB%E5%8B%95%EF%BC%9A%E8%98%AD%E5%9F%8E%E6%9A%B4%E5%8B%95%20LanTownRiot%EF%BC%9A%E7%A4%81%E6%BA%AA%E9%BE%90%E5%85%8B%E5%BE%A9%E8%88%88%20Vol.2%0A%F0%9F%93%85%2012%2F26%EF%BC%88%E5%85%AD%EF%BC%8911%3A00%20%E8%B5%B7%0A%F0%9F%93%8D%20%E7%A4%81%E6%BA%AA%E6%BA%AB%E6%B3%89%E5%85%AC%E5%9C%92%EF%BC%88%E7%A4%81%E6%BA%AA%EF%BC%89%0A%F0%9F%92%B0%20%E5%96%AE%E4%BA%BA%E7%A5%A8%201%2C000%20%E5%85%83%E3%80%81%E9%9B%99%E4%BA%BA%E7%A5%A8%201%2C800%20%E5%85%83%E3%80%81%E7%8F%BE%E5%A0%B4%E7%A5%A8%201%2C200%20%E5%85%83%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A%2F%2Fyilanplay.tw%2F%3Futm_source%3Dcard_share%26utm_medium%3Dshare" aria-label="跟朋友分享這個活動">跟朋友分享這個活動</button>
+<div class="card-actions"><button type="button" class="share-btn" data-share-title="%E8%98%AD%E5%9F%8E%E6%9A%B4%E5%8B%95%20LanTownRiot%EF%BC%9A%E7%A4%81%E6%BA%AA%E9%BE%90%E5%85%8B%E5%BE%A9%E8%88%88%20Vol.2" data-share-text="%E6%88%91%E7%9C%8B%E5%88%B0%E9%80%99%E5%80%8B%E6%B4%BB%E5%8B%95%EF%BC%9A%E8%98%AD%E5%9F%8E%E6%9A%B4%E5%8B%95%20LanTownRiot%EF%BC%9A%E7%A4%81%E6%BA%AA%E9%BE%90%E5%85%8B%E5%BE%A9%E8%88%88%20Vol.2%0A%F0%9F%93%85%2012%2F26%EF%BC%88%E5%85%AD%EF%BC%8911%3A00%20%E8%B5%B7%0A%F0%9F%93%8D%20%E7%A4%81%E6%BA%AA%E6%BA%AB%E6%B3%89%E5%85%AC%E5%9C%92%EF%BC%88%E7%A4%81%E6%BA%AA%EF%BC%89%0A%F0%9F%92%B0%20%E5%96%AE%E4%BA%BA%E7%A5%A8%201%2C000%20%E5%85%83%E3%80%81%E9%9B%99%E4%BA%BA%E7%A5%A8%201%2C800%20%E5%85%83%E3%80%81%E7%8F%BE%E5%A0%B4%E7%A5%A8%201%2C200%20%E5%85%83%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A%2F%2Fyilanplay.tw%2F%3Futm_source%3Dcard_share%26utm_medium%3Dshare" aria-label="跟朋友分享這個活動">跟朋友分享這個活動</button><a class="line-btn" href="https://line.me/R/msg/text/?%E6%88%91%E7%9C%8B%E5%88%B0%E9%80%99%E5%80%8B%E6%B4%BB%E5%8B%95%EF%BC%9A%E8%98%AD%E5%9F%8E%E6%9A%B4%E5%8B%95%20LanTownRiot%EF%BC%9A%E7%A4%81%E6%BA%AA%E9%BE%90%E5%85%8B%E5%BE%A9%E8%88%88%20Vol.2%0A%F0%9F%93%85%2012%2F26%EF%BC%88%E5%85%AD%EF%BC%8911%3A00%20%E8%B5%B7%0A%F0%9F%93%8D%20%E7%A4%81%E6%BA%AA%E6%BA%AB%E6%B3%89%E5%85%AC%E5%9C%92%EF%BC%88%E7%A4%81%E6%BA%AA%EF%BC%89%0A%F0%9F%92%B0%20%E5%96%AE%E4%BA%BA%E7%A5%A8%201%2C000%20%E5%85%83%E3%80%81%E9%9B%99%E4%BA%BA%E7%A5%A8%201%2C800%20%E5%85%83%E3%80%81%E7%8F%BE%E5%A0%B4%E7%A5%A8%201%2C200%20%E5%85%83%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A%2F%2Fyilanplay.tw%2F%3Futm_source%3Dcard_share%26utm_medium%3Dshare" target="_blank" rel="noopener">LINE 分享</a><a class="gcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E8%98%AD%E5%9F%8E%E6%9A%B4%E5%8B%95%20LanTownRiot%EF%BC%9A%E7%A4%81%E6%BA%AA%E9%BE%90%E5%85%8B%E5%BE%A9%E8%88%88%20Vol.2&dates=20261226T110000/20261226T120000&details=%E4%BD%9B%E5%85%89%E5%A4%A7%E5%AD%B8%E7%86%B1%E9%9F%B3%E7%A4%BE%E4%B8%BB%E8%BE%A6%EF%BC%8C%E8%B3%BC%E7%A5%A8%E8%88%87%E6%99%82%E7%A8%8B%E4%BB%A5%E4%B8%BB%E8%BE%A6%E5%85%AC%E5%91%8A%E7%82%BA%E6%BA%96%E3%80%82%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A//yilanplay.tw/&location=%E7%A4%81%E6%BA%AA%E6%BA%AB%E6%B3%89%E5%85%AC%E5%9C%92" target="_blank" rel="noopener" aria-label="把蘭城暴動 LanTownRiot：礁溪龐克復興 Vol.2加入 Google 日曆">📅 加入日曆</a></div>
 </article>
 <article class="pick sun">
-<div class="when">12/27（日）10:30、15:00・宜蘭演藝廳</div>
+<div class="when">12/27（日）10:30、15:00・宜蘭演藝廳 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%20%E5%AE%9C%E8%98%AD%E6%BC%94%E8%97%9D%E5%BB%B3" target="_blank" rel="noopener">📍 導航</a></div>
 <h3>米特動物樂園《Do Re Mi 喜咧兜？》</h3>
 <p>臺語親子音樂劇，動物樂手現場演奏，建議 2–10 歲。票價 600–2,000 元，OPENTIX 售票，熱門場次先買票。</p>
-<button type="button" class="share-btn" data-share-title="%E7%B1%B3%E7%89%B9%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92%E3%80%8ADo%20Re%20Mi%20%E5%96%9C%E5%92%A7%E5%85%9C%EF%BC%9F%E3%80%8B" data-share-text="%E6%88%91%E7%9C%8B%E5%88%B0%E9%80%99%E5%80%8B%E6%B4%BB%E5%8B%95%EF%BC%9A%E7%B1%B3%E7%89%B9%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92%E3%80%8ADo%20Re%20Mi%20%E5%96%9C%E5%92%A7%E5%85%9C%EF%BC%9F%E3%80%8B%0A%F0%9F%93%85%2012%2F27%EF%BC%88%E6%97%A5%EF%BC%8910%3A30%E3%80%8115%3A00%0A%F0%9F%93%8D%20%E5%AE%9C%E8%98%AD%E6%BC%94%E8%97%9D%E5%BB%B3%EF%BC%88%E5%AE%9C%E8%98%AD%E5%B8%82%EF%BC%89%0A%F0%9F%92%B0%20%E7%A5%A8%E5%83%B9%20600%E2%80%932%2C000%20%E5%85%83%E3%83%BBOPENTIX%20%E5%94%AE%E7%A5%A8%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A%2F%2Fyilanplay.tw%2F%3Futm_source%3Dcard_share%26utm_medium%3Dshare" aria-label="跟朋友分享這個活動">跟朋友分享這個活動</button>
+<div class="card-actions"><button type="button" class="share-btn" data-share-title="%E7%B1%B3%E7%89%B9%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92%E3%80%8ADo%20Re%20Mi%20%E5%96%9C%E5%92%A7%E5%85%9C%EF%BC%9F%E3%80%8B" data-share-text="%E6%88%91%E7%9C%8B%E5%88%B0%E9%80%99%E5%80%8B%E6%B4%BB%E5%8B%95%EF%BC%9A%E7%B1%B3%E7%89%B9%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92%E3%80%8ADo%20Re%20Mi%20%E5%96%9C%E5%92%A7%E5%85%9C%EF%BC%9F%E3%80%8B%0A%F0%9F%93%85%2012%2F27%EF%BC%88%E6%97%A5%EF%BC%8910%3A30%E3%80%8115%3A00%0A%F0%9F%93%8D%20%E5%AE%9C%E8%98%AD%E6%BC%94%E8%97%9D%E5%BB%B3%EF%BC%88%E5%AE%9C%E8%98%AD%E5%B8%82%EF%BC%89%0A%F0%9F%92%B0%20%E7%A5%A8%E5%83%B9%20600%E2%80%932%2C000%20%E5%85%83%E3%83%BBOPENTIX%20%E5%94%AE%E7%A5%A8%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A%2F%2Fyilanplay.tw%2F%3Futm_source%3Dcard_share%26utm_medium%3Dshare" aria-label="跟朋友分享這個活動">跟朋友分享這個活動</button><a class="line-btn" href="https://line.me/R/msg/text/?%E6%88%91%E7%9C%8B%E5%88%B0%E9%80%99%E5%80%8B%E6%B4%BB%E5%8B%95%EF%BC%9A%E7%B1%B3%E7%89%B9%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92%E3%80%8ADo%20Re%20Mi%20%E5%96%9C%E5%92%A7%E5%85%9C%EF%BC%9F%E3%80%8B%0A%F0%9F%93%85%2012%2F27%EF%BC%88%E6%97%A5%EF%BC%8910%3A30%E3%80%8115%3A00%0A%F0%9F%93%8D%20%E5%AE%9C%E8%98%AD%E6%BC%94%E8%97%9D%E5%BB%B3%EF%BC%88%E5%AE%9C%E8%98%AD%E5%B8%82%EF%BC%89%0A%F0%9F%92%B0%20%E7%A5%A8%E5%83%B9%20600%E2%80%932%2C000%20%E5%85%83%E3%83%BBOPENTIX%20%E5%94%AE%E7%A5%A8%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A%2F%2Fyilanplay.tw%2F%3Futm_source%3Dcard_share%26utm_medium%3Dshare" target="_blank" rel="noopener">LINE 分享</a><a class="gcal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E7%B1%B3%E7%89%B9%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92%E3%80%8ADo%20Re%20Mi%20%E5%96%9C%E5%92%A7%E5%85%9C%EF%BC%9F%E3%80%8B&dates=20261227T103000/20261227T113000&details=%E8%87%BA%E8%AA%9E%E8%A6%AA%E5%AD%90%E9%9F%B3%E6%A8%82%E5%8A%87%EF%BC%8C10%3A30%E3%80%8115%3A00%20%E5%85%A9%E5%A0%B4%EF%BC%8C%E7%A5%A8%E5%83%B9%20600%E2%80%932%2C000%20%E5%85%83%E3%80%82%0A%E6%9B%B4%E5%A4%9A%E5%AE%9C%E8%98%AD%E6%B4%BB%E5%8B%95%EF%BC%9Ahttps%3A//yilanplay.tw/&location=%E5%AE%9C%E8%98%AD%E6%BC%94%E8%97%9D%E5%BB%B3" target="_blank" rel="noopener" aria-label="把米特動物樂園《Do Re Mi 喜咧兜？》加入 Google 日曆">📅 加入日曆</a></div>
 </article>
 </div>
 <div class="alert">⚠ <b>先報名提醒：</b>宜蘭市立圖書館假日電影院《汪汪隊立大功電影版》⚠ 報名已額滿；縣立圖書館「蘭來講台語」DIY ⚠ 線上報名已額滿、現場另留 15 組；台語繪本說故事現場報名，場次前 30 分鐘開放自由入席並發放號碼牌；傳藝縣民日 12/25–27 是 12 月最後一梯，設籍宜蘭或身分證 G 開頭持證免費入園。</div>
 </section>
 
-<div class="save-desk"><button type="button" id="saveDeskBtn">把宜蘭去哪玩存到手機桌面</button><p>下次查活動，一點就開</p><div class="save-steps" id="saveSteps"><b>iPhone：</b>點下方分享圖示 → 加入主畫面 → 加入<br><b>Android：</b>點右上角 ⋯ → 加到主畫面 → 加入</div></div>
-<script>document.getElementById("saveDeskBtn").addEventListener("click",function(){var el=document.getElementById("saveSteps");el.style.display=el.style.display==="block"?"none":"block";if(window.gtag)gtag("event","save_desktop_click",window.__yilanEntryParams?window.__yilanEntryParams():{});});</script>
+<div class="save-desk"><button type="button" id="saveDeskBtn" aria-expanded="false">把宜蘭去哪玩存到手機桌面</button><p>下次查活動，一點就開</p><div class="save-steps" id="saveSteps"><b>iPhone：</b>點下方分享圖示 → 加入主畫面 → 加入<br><b>Android：</b>點右上角 ⋯ → 加到主畫面 → 加入</div></div>
+<script>document.getElementById("saveDeskBtn").addEventListener("click",function(){var el=document.getElementById("saveSteps");
+if(/Instagram|Threads|FBAN|FBAV|FB_IAB|Line\//i.test(navigator.userAgent)&&!el.dataset.inapp){el.dataset.inapp="1";
+el.innerHTML='<div class="inapp-note">你現在在 App 內建瀏覽器裡，先點右上角「⋯」→「在瀏覽器開啟」（Safari／Chrome），再照下面步驟存到桌面。</div>'+el.innerHTML;}var open=el.style.display!=="block";el.style.display=open?"block":"none";this.setAttribute("aria-expanded",open?"true":"false");if(window.gtag)gtag("event","save_desktop_click",window.__yilanEntryParams?window.__yilanEntryParams():{});});</script>
 <section aria-labelledby="h-timeline">
 <h2 id="h-timeline">一天時間軸</h2>
 <p class="lead">橫條是活動時段，橘色就是親子活動。白天親子最密，傍晚以後換市集、燈飾和音樂會接力。</p>
@@ -812,6 +845,37 @@ copyFallback();
 });
 }else copyFallback();
 });
+
+/* Gemini 改進：額滿弱化、待確認標籤、限定徽章、導航、加入日曆 */
+function isFull(e){var t=(e.note||"")+" "+(e.fee||"");if(/現場另留|現場.*名額|現場排/.test(t))return false;return /已額滿|報名額滿/.test(t)}
+function needsConfirm(e){return /需確認|待確認|尚未公布|未公布/.test((e.time||"")+" "+(e.fee||"")+" "+(e.note||""))}
+function limitedBadge(e,occCount){var t=(e.title||"")+" "+(e.note||"")+" "+(e.time||"");
+if(/最後一梯|最後一檔|最後一天|最後一場/.test(t))return '<span class="badge limited">⏳ 最後機會</span>';
+if(e.exhibit)return "";
+if(occCount===1)return '<span class="badge limited">單日限定</span>';
+return ""}
+function extraBadges(e,occCount){var b=limitedBadge(e,occCount);
+if(isFull(e))b+='<span class="badge full">已額滿</span>';
+if(needsConfirm(e))b+='<span class="badge confirm">詳情請見原文</span>';
+return b}
+function mapLinkHtml(place){var q=encodeURIComponent("宜蘭 "+place.replace(/[（(].*?[）)]/g,"").trim());
+return ' <a class="map-link" href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener" aria-label="用 Google Maps 導航到'+place+'">📍 導航</a>'}
+function gcalUrl(e,dateKey){if(!dateKey)return "";
+var d=dateKey.replace(/-/g,"");
+function hm(v){var h=Math.floor(v),m=Math.round((v-h)*60);return ("0"+h).slice(-2)+("0"+m).slice(-2)+"00"}
+var dates;
+if(e.start!==null&&e.start!==undefined){var en=(e.end!==null&&e.end!==undefined&&e.end>e.start)?e.end:e.start+1;
+dates=d+"T"+hm(e.start)+"/"+d+"T"+hm(Math.min(en,23.99));}
+else{var nd=new Date(dateKey+"T00:00:00");nd.setDate(nd.getDate()+1);
+dates=d+"/"+nd.getFullYear()+("0"+(nd.getMonth()+1)).slice(-2)+("0"+nd.getDate()).slice(-2);}
+return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.title)+
+"&dates="+dates+"&details="+encodeURIComponent((e.desc||"")+"\n費用："+(e.fee||"")+"\n更多宜蘭活動：https://yilanplay.tw/")+
+"&location="+encodeURIComponent(e.place||"")}
+function cardActionsHtml(e,dateKey,shareHtml){var g=gcalUrl(e,dateKey);
+if(dateKey)shareHtml=shareHtml.replace("utm_medium%3Dshare","utm_medium%3Dshare%26date%3D"+dateKey);
+var m=shareHtml.match(/data-share-text="([^"]*)"/);
+var line=m?'<a class="line-btn" href="https://line.me/R/msg/text/?'+m[1]+'" target="_blank" rel="noopener" aria-label="用 LINE 分享'+e.title+'">LINE 分享</a>':"";
+return '<div class="card-actions">'+shareHtml+line+(g?'<a class="gcal-btn" href="'+g+'" target="_blank" rel="noopener" aria-label="把'+e.title+'加入 Google 日曆">📅 加入日曆</a>':"")+'</div>'}
 function cardHtml(e,occ){
 var badges=(occ&&occ.dateLabel)
 ?'<span class="badge'+(occ.holiday?' holiday':'')+'">'+occ.dateLabel+(occ.holiday?'・'+occ.holidayName:'')+'</span><span class="badge">'+e.cat+'</span>'
@@ -820,11 +884,12 @@ if(e.kids==="core")badges+='<span class="badge kids">親子首選</span>';
 if(e.kids==="family")badges+='<span class="badge family">親子友善</span>';
 if(e.free)badges+='<span class="badge free">免費</span>';
 if(e.fb)badges+='<span class="badge fb">Facebook 新增</span>';
-return '<article class="ev'+(e.kids==="core"?' is-kids':'')+'"><div class="badges">'+badges+'</div>'+
-'<h3>'+e.title+'</h3><div class="meta">'+((occ&&occ.dateLabel)?cleanTime(e):e.time)+'<br>'+e.place+'</div>'+
+badges+=extraBadges(e,e.days?e.days.length:null);
+return '<article class="ev'+(e.kids==="core"?' is-kids':'')+(isFull(e)?' is-full':'')+'"><div class="badges">'+badges+'</div>'+
+'<h3>'+e.title+'</h3><div class="meta">'+((occ&&occ.dateLabel)?cleanTime(e):e.time)+'<br>'+e.place+mapLinkHtml(e.place)+'</div>'+
 '<p>'+e.desc+'</p><div class="note">費用：'+e.fee+(e.note?'<br>'+((e.note.indexOf('⚠')>=0||e.note.indexOf('報名')>=0)?'<span class="warn-note">'+e.note+'</span>':e.note):'')+'</div>'+
 (e.reg?'<a class="src" href="'+e.reg+'" target="_blank" rel="noopener">'+(e.regName||"立即報名")+' ↗</a><br>':"")+'<a class="src" href="'+e.src+'" target="_blank" rel="noopener">來源：'+e.srcName+' ↗</a>'+
-shareBtnHtml(e.title,((occ&&occ.dateLabel)?occ.dateLabel+" "+cleanTime(e):dayLabel(e)+" "+cleanTime(e)),e.place,e.area,e.fee)+'</article>';
+cardActionsHtml(e,(occ&&occ.dateKey)?occ.dateKey:(e.days&&typeof EVENT_DATES!=="undefined"?EVENT_DATES[e.days[0]]:null),shareBtnHtml(e.title,((occ&&occ.dateLabel)?occ.dateLabel+" "+cleanTime(e):dayLabel(e)+" "+cleanTime(e)),e.place,e.area,e.fee))+'</article>';
 }
 var kidsEvents=EVENTS.filter(function(e){return e.kids==="core"});
 var kidsAreas=[];kidsEvents.forEach(function(e){var a=e.area||"其他";if(kidsAreas.indexOf(a)<0)kidsAreas.push(a)});
@@ -834,7 +899,7 @@ var cb=kidsEvents.filter(function(e){return (e.area||"其他")===b}).length;
 return ca-cb});
 document.getElementById("kidsGrid").innerHTML=kidsAreas.map(function(a){
 var items=kidsEvents.filter(function(e){return (e.area||"其他")===a})
-.sort(function(x,y){var ord={fri:0,sat:1,sun:2};return (ord[x.days[0]]-ord[y.days[0]])||((x.start||99)-(y.start||99))});
+.sort(function(x,y){var ord={fri:0,sat:1,sun:2};return ((isFull(x)?1:0)-(isFull(y)?1:0))||(ord[x.days[0]]-ord[y.days[0]])||((x.start||99)-(y.start||99))});
 return '<h3 class="kids-area">'+a+'（'+items.length+' 場）</h3>'+items.map(function(e){return cardHtml(e)}).join("");
 }).join("");
 
@@ -1157,11 +1222,12 @@ Object.keys(deadlines).forEach(function(key){if(e.title.indexOf(key)>=0)dl=deadl
 var badges='<span class="badge">'+label+'</span><span class="badge">寒假營隊</span><span class="badge kids">適齡：'+age[2]+'</span>';
 if(e.kids==="core")badges+='<span class="badge kids">親子首選</span>';
 if(e.free)badges+='<span class="badge free">免費</span>';
+badges+=extraBadges(e,null);
 return head+'<article class="ev camp-card'+(groupIdx>0?' camp-hidden':'')+(e.kids==="core"?' is-kids':'')+'" data-camp-group="'+groupIdx+'"><div class="badges">'+badges+'</div>'+
-'<h3>'+e.title+'</h3><div class="meta">'+e.time+'<br>'+e.place+'</div>'+
+'<h3>'+e.title+'</h3><div class="meta">'+e.time+'<br>'+e.place+mapLinkHtml(e.place)+'</div>'+
 '<p>'+e.desc+'</p><div class="note">費用：'+e.fee+'<br>報名：'+dl+'</div>'+
 '<a class="src" href="'+e.src+'" target="_blank" rel="noopener">報名／來源：'+e.srcName+' ↗</a>'+
-shareBtnHtml(e.title,e.time,e.place,areaOf(e),e.fee,{age:age[2],deadline:dl})+'</article>';
+cardActionsHtml(e,campStart(c),shareBtnHtml(e.title,e.time,e.place,areaOf(e),e.fee,{age:age[2],deadline:dl}))+'</article>';
 }).join("");
 document.querySelectorAll(".camp-age-head").forEach(function(btn){
 btn.addEventListener("click",function(){
@@ -1203,15 +1269,25 @@ FEATURED_OCC.push({ev:e,dateKey:g.key,dateLabel:g.label,holiday:!!g.holiday,
 holidayName:g.name||"",uid:g.key+"|"+(e.id||e.title)});
 });
 });
+window.__calOccCount={};Object.keys(calByDate).forEach(function(k){(calByDate[k]||[]).forEach(function(e){window.__calOccCount[e.title]=(window.__calOccCount[e.title]||0)+1})});
 (function(){
 var fk=FEATURED_OCC.filter(function(o){return o.ev.kids==="core"}).length;
 var ff=FEATURED_OCC.filter(function(o){return o.ev.free}).length;
 var fh=FEATURED_OCC.filter(function(o){return o.dateKey===FEATURED_DATES[0].key}).length;
 document.getElementById("stats").innerHTML=
-'<div class="stat"><b>'+FEATURED_OCC.length+'</b><span>精選場次・12/25–27</span></div>'+
-'<div class="stat kids"><b>'+fk+'</b><span>親子首選場次</span></div>'+
-'<div class="stat"><b>'+ff+'</b><span>免費場次</span></div>'+
-'<div class="stat"><b>'+fh+'</b><span>12/25 假日場次</span></div>';
+'<button type="button" class="stat" data-stat="all" aria-label="看精選場次"><b>'+FEATURED_OCC.length+'</b><span>精選場次・12/25–27</span><span class="tap">點我看活動 ↓</span></button>'+
+'<button type="button" class="stat kids" data-stat="kids" aria-label="篩選親子首選活動"><b>'+fk+'</b><span>親子首選場次</span><span class="tap">點我篩選 ↓</span></button>'+
+'<button type="button" class="stat" data-stat="free" aria-label="篩選免費活動"><b>'+ff+'</b><span>免費場次</span><span class="tap">點我篩選 ↓</span></button>'+
+'<button type="button" class="stat" data-stat="holiday" aria-label="看 12/25 假日活動"><b>'+fh+'</b><span>12/25 假日場次</span><span class="tap">點我看活動 ↓</span></button>';
+var lz=document.getElementById("lazySummary");
+if(lz){lz.innerHTML=FEATURED_DATES.map(function(g){
+var items=FEATURED_OCC.filter(function(o){return o.dateKey===g.key});
+var kids=items.filter(function(o){return o.ev.kids==="core"});
+var free=items.filter(function(o){return o.ev.free});
+var top=items.slice().sort(function(a,b){return ((b.ev.kids==="core")-(a.ev.kids==="core"))||((a.ev.start||99)-(b.ev.start||99))}).slice(0,3);
+return '<div class="lazy-date">'+g.label+(g.holiday?"・"+g.name:"")+"：共 "+items.length+" 場（親子首選 "+kids.length+"、免費 "+free.length+"）</div><ul>"+
+top.map(function(o){return "<li>"+o.ev.title+(isFull(o.ev)?"（⚠ 已額滿）":"")+"</li>"}).join("")+"</ul>"}).join("")+
+'<p>⚠ 汪汪隊電影報名已額滿；蘭來講台語 DIY 線上額滿、現場每場另留 15 組，說故事現場領號碼牌。</p>'}
 })();
 var calEventKeys=Object.keys(calByDate).sort();
 var calToday=new Date();calToday.setHours(0,0,0,0);
@@ -1229,7 +1305,14 @@ if(diff<bestDiff||(diff===bestDiff&&k>best)){best=k;bestDiff=diff}
 });
 return best;
 }
+var calFilters={indoor:false,kids:false,free:false};
 var calSelected=calDefaultKey();
+var __landingDate=null;
+try{var __dq=new URLSearchParams(location.search).get("date");
+if(__dq&&/^\d{4}-\d{2}-\d{2}$/.test(__dq)){calSelected=__dq;__landingDate=__dq;
+var __df=new URLSearchParams(location.search).get("filter");
+if(__df==="kids")calFilters.kids=true;if(__df==="free")calFilters.free=true;if(__df==="indoor")calFilters.indoor=true;}
+}catch(e){}
 var calMonth=calSelected.slice(0,7);
 var calMinMonth=CAL_START<calEventKeys[0].slice(0,7)?CAL_START:calEventKeys[0].slice(0,7);
 var calMaxMonth=CAL_END>calEventKeys[calEventKeys.length-1].slice(0,7)?CAL_END:calEventKeys[calEventKeys.length-1].slice(0,7);
@@ -1272,7 +1355,6 @@ document.getElementById("calGrid").innerHTML=html;
 }
 /* 室內判定（雨天篩選用）：保守關鍵字判定，室內外混合（如映像節、銀柳季）不標室內；
    之後新增活動若判定不準，可在資料上直接加 indoor:true/false 覆寫 */
-var calIndoorOnly=false;
 function isIndoor(e){
 if(e.indoor===true)return true;
 if(e.indoor===false)return false;
@@ -1291,18 +1373,19 @@ return false;
 }
 function calEvHtml(e,k){
 var badges='<span class="badge">'+e.cat+'</span>';
+badges+=extraBadges(e,(window.__calOccCount&&window.__calOccCount[e.title])||null);
 if(isIndoor(e))badges+='<span class="badge indoor">室內</span>';
 if(e.kids==="core")badges+='<span class="badge kids">親子首選</span>';
 if(e.kids==="family")badges+='<span class="badge family">親子友善</span>';
 if(e.free)badges+='<span class="badge free">免費</span>';
 if(e.fb)badges+='<span class="badge fb">Facebook 新增</span>';
 if(e.exhibit)badges+='<span class="badge exhibit">展期中</span>';
-return '<article class="cal-ev'+(e.kids==="core"?' is-kids':'')+'">'+
+return '<article class="cal-ev'+(e.kids==="core"?' is-kids':'')+(isFull(e)?' is-full':'')+'">'+
 '<div class="t">'+e.time+'</div><h4>'+e.title+'</h4>'+
-'<p class="m">'+e.place+'</p>'+(e.desc?'<p class="m">'+e.desc+'</p>':'')+'<div class="badges">'+badges+'</div>'+
+'<p class="m">'+e.place+mapLinkHtml(e.place)+'</p>'+(e.desc?'<p class="m">'+e.desc+'</p>':'')+'<div class="badges">'+badges+'</div>'+
 '<p class="fee">費用：'+e.fee+(e.note?'<br>'+((e.note.indexOf('⚠')>=0||e.note.indexOf('報名')>=0)?'<span class="warn-note">'+e.note+'</span>':e.note):'')+'</p>'+
 (e.reg?'<a class="src" href="'+e.reg+'" target="_blank" rel="noopener">'+(e.regName||"立即報名")+' ↗</a><br>':"")+'<a class="src" href="'+e.src+'" target="_blank" rel="noopener">來源：'+e.srcName+' ↗</a>'+
-shareBtnHtml(e.title,(k?calDateLabel(k)+" ":"")+(e.days?cleanTime(e):e.time),e.place,areaOf(e),e.fee)+'</article>';
+cardActionsHtml(e,k,shareBtnHtml(e.title,(k?calDateLabel(k)+" ":"")+(e.days?cleanTime(e):e.time),e.place,areaOf(e),e.fee))+'</article>';
 }
 function areaOf(e){if(e.area)return e.area;
 var t=(e.place||"")+" "+(e.title||"");
@@ -1311,28 +1394,48 @@ for(var i=0;i<towns.length;i++){if(t.indexOf(towns[i])>=0)return towns[i]}
 var kw=[["蘭陽博物館","頭城"],["湯圍溝","礁溪"],["五峰旗","礁溪"],["傳藝","五結"],["中興文創","五結"],["中興文化創意園區","五結"],["綠舞","五結"],["文化工場","羅東"],["美術館","宜蘭市"],["文學館","宜蘭市"],["演藝廳","宜蘭市"],["運動公園","宜蘭市"],["縣議會","宜蘭市"],["縣政府","宜蘭市"],["圖書館","宜蘭市"],["賣捌所","宜蘭市"],["舊城","宜蘭市"],["宜蘭大學","宜蘭市"],["宜大","宜蘭市"],["神農","宜蘭市"],["丟丟噹","宜蘭市"],["市民之森","宜蘭市"],["興創館","五結"],["文化中心","宜蘭市"],["科永館","羅東"],["太平山","大同"],["壯圍沙丘","壯圍"]];
 for(var j=0;j<kw.length;j++){if(t.indexOf(kw[j][0])>=0)return kw[j][1]}
 return "其他"}
-function calFilterHtml(allCount,indoorCount){
-return '<div class="cal-filter" role="group" aria-label="活動篩選">'+
-'<button type="button" data-cal-filter="all" aria-pressed="'+(!calIndoorOnly)+'">全部活動 '+allCount+' 場</button>'+
-'<button type="button" data-cal-filter="indoor" aria-pressed="'+calIndoorOnly+'">☔ 只看室內 '+indoorCount+' 場</button></div>';
+function calFilterHtml(allList){
+var any=calFilters.indoor||calFilters.kids||calFilters.free;
+function chip(key,label,count){return '<button type="button" data-cal-filter="'+key+'" aria-pressed="'+!!calFilters[key]+'">'+label+' '+count+' 場</button>'}
+return '<div class="cal-filter" role="group" aria-label="活動篩選（可組合）">'+
+'<button type="button" data-cal-filter="all" aria-pressed="'+(!any)+'">全部活動 '+allList.length+' 場</button>'+
+chip("indoor","☔ 只看室內",allList.filter(isIndoor).length)+
+chip("kids","親子首選",allList.filter(function(e){return e.kids==="core"}).length)+
+chip("free","免費",allList.filter(function(e){return e.free}).length)+'</div>';
 }
 function bindCalFilter(box){
 box.querySelectorAll("[data-cal-filter]").forEach(function(btn){
 btn.addEventListener("click",function(){
-calIndoorOnly=btn.getAttribute("data-cal-filter")==="indoor";
+var key=btn.getAttribute("data-cal-filter");
+if(key==="all"){calFilters={indoor:false,kids:false,free:false}}
+else calFilters[key]=!calFilters[key];
 renderCalDay();
 });
 });
+box.querySelectorAll("[data-area-jump]").forEach(function(btn){
+btn.addEventListener("click",function(){
+var el=document.getElementById(btn.getAttribute("data-area-jump"));
+if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});
+});
+});
+}
+function calApplyFilters(list){
+return list.filter(function(e){
+if(calFilters.indoor&&!isIndoor(e))return false;
+if(calFilters.kids&&e.kids!=="core")return false;
+if(calFilters.free&&!e.free)return false;
+return true});
 }
 function renderCalDay(){
 var k=calSelected,hol=HOLIDAYS[k],allList=calByDate[k]||[];
 var indoorCount=allList.filter(isIndoor).length;
-var list=calIndoorOnly?allList.filter(isIndoor):allList;
+var list=calApplyFilters(allList);
+var anyFilter=calFilters.indoor||calFilters.kids||calFilters.free;
 var title=calDateLabel(k)+(hol?"・"+hol+"放假":"");
 var box=document.getElementById("calDay");
 if(!allList.length){
 var near=calNearestKey(k);
-box.innerHTML='<h3>'+title+'</h3><p class="sub">這天目前沒有收錄活動。</p>'+calFilterHtml(0,0)+
+box.innerHTML='<h3>'+title+'</h3><p class="sub">這天目前沒有收錄活動。</p>'+calFilterHtml([])+
 '<div class="cal-empty"><p>這天目前沒有收錄活動。目前收錄到 2027 年 2 月 22 日，遠期以已開放報名活動為主、每 2 天更新補齊；收錄範圍外的日期會在更新後補上。</p>'+
 '<button type="button" id="calEmptyJump" data-date="'+near+'">跳到 '+calDateLabel(near)+' 看活動</button></div>';
 bindCalFilter(box);
@@ -1342,8 +1445,8 @@ selectCalDate(this.getAttribute("data-date"));
 return;
 }
 if(!list.length){
-box.innerHTML='<h3>'+title+'・室內活動 0 場</h3>'+
-'<p class="sub">這天目前沒有標記為室內的活動。</p>'+calFilterHtml(allList.length,indoorCount)+
+box.innerHTML='<h3>'+title+'・符合篩選 0 場</h3>'+
+'<p class="sub">這天沒有同時符合所選條件的活動，少選一個條件看看。</p>'+calFilterHtml(allList)+
 '<div class="cal-empty"><p>切回「全部活動」看看這天的其他活動，或點行事曆換一天。</p></div>';
 bindCalFilter(box);
 return;
@@ -1352,17 +1455,20 @@ var kidsCount=list.filter(function(e){return e.kids==="core"}).length;
 var AREA_ORDER=["頭城","礁溪","宜蘭市","壯圍","員山","五結","羅東","冬山","三星","蘇澳","南澳","大同"];
 var areas=[];list.forEach(function(e){var a=areaOf(e);if(areas.indexOf(a)<0)areas.push(a)});
 areas.sort(function(a,b){var ia=AREA_ORDER.indexOf(a),ib=AREA_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
-var grouped=areas.map(function(a){var items=list.filter(function(e){return areaOf(e)===a});
-return '<h4 class="cal-area">'+a+'（'+items.length+' 場）</h4><div class="cal-list">'+items.map(function(e){return calEvHtml(e,k)}).join("")+'</div>'}).join("");
-box.innerHTML='<h3>'+title+(calIndoorOnly?'・室內活動 '+list.length+' 場':'・共 '+list.length+' 場')+'</h3>'+
-'<p class="sub">'+(calIndoorOnly?'下雨天也能去的室內活動，依區域分組，組內依開始時間排序':'依區域分組，組內依開始時間排序'+(indoorCount?'，其中室內 '+indoorCount+' 場（藍色「室內」標籤）':''))+(kidsCount?'，親子首選 '+kidsCount+' 場（橘框）':'')+'；出發前請再確認主辦單位公告。</p>'+
-calFilterHtml(allList.length,indoorCount)+grouped;
+var grouped=areas.map(function(a,ai){var items=list.filter(function(e){return areaOf(e)===a})
+.slice().sort(function(x,y){return (isFull(x)?1:0)-(isFull(y)?1:0)});
+return '<h4 class="cal-area" id="cal-area-'+ai+'">'+a+'（'+items.length+' 場）</h4><div class="cal-list">'+items.map(function(e){return calEvHtml(e,k)}).join("")+'</div>'}).join("");
+var areaJump=areas.length>1?'<nav class="area-jump" aria-label="跳到區域">'+areas.map(function(a,ai){
+return '<button type="button" data-area-jump="cal-area-'+ai+'">'+a+' '+list.filter(function(e){return areaOf(e)===a}).length+'</button>'}).join("")+'</nav>':"";
+box.innerHTML='<h3>'+title+(anyFilter?'・符合篩選 '+list.length+' 場':'・共 '+list.length+' 場')+'</h3>'+
+'<p class="sub">依區域分組，組內依開始時間排序，已額滿的排在該區最後'+(indoorCount?'；室內 '+indoorCount+' 場（藍色「室內」標籤）':'')+(kidsCount?'，親子首選 '+kidsCount+' 場（橘框）':'')+'；篩選可組合，出發前請再確認主辦單位公告。</p>'+
+calFilterHtml(allList)+areaJump+grouped;
 bindCalFilter(box);
 }
 function selectCalDate(k,indoorOnly){
 calSelected=k;
 calMonth=k.slice(0,7);
-if(typeof indoorOnly==="boolean")calIndoorOnly=indoorOnly;
+if(typeof indoorOnly==="boolean")calFilters.indoor=indoorOnly;
 renderCalendar();
 renderCalDay();
 }
@@ -1397,10 +1503,27 @@ document.getElementById("calNext").addEventListener("click",function(){
 calMonth=calShiftMonth(calMonth,1);renderCalendar();
 });
 document.getElementById("calJump").addEventListener("click",function(){
+calFilters={indoor:false,kids:false,free:false};
 selectCalDate(calDefaultKey(),false);
+});
+document.getElementById("stats").addEventListener("click",function(ev){
+var btn=ev.target.closest?ev.target.closest("[data-stat]"):null;if(!btn)return;
+var kind=btn.getAttribute("data-stat");
+calFilters={indoor:false,kids:kind==="kids",free:kind==="free"};
+var target=FEATURED_DATES[0].key;
+if(kind==="kids"||kind==="free"){
+var best=-1;FEATURED_DATES.forEach(function(g){
+var n=(calByDate[g.key]||[]).filter(function(e){return kind==="kids"?e.kids==="core":e.free}).length;
+if(n>best){best=n;target=g.key}});
+}
+selectCalDate(target);
+var box=document.getElementById("calDay");
+if(box&&box.scrollIntoView)box.scrollIntoView({behavior:"smooth",block:"start"});
 });
 renderCalendar();
 renderCalDay();
+if(__landingDate){var __box=document.getElementById("calDay");
+if(__box&&__box.scrollIntoView)setTimeout(function(){__box.scrollIntoView({behavior:"smooth",block:"start"})},350);}
 
 /* share builder: tick featured occurrences (Sat + Sun, plus same-week holiday), copy only
 the ticked ones grouped by date + rain note + page URL */
@@ -1563,7 +1686,7 @@ function toggle(card){
 }
 document.addEventListener('click',function(ev){
   if(!window.matchMedia('(max-width:720px)').matches)return;
-  if(ev.target.closest('a,input,label,textarea,select,.share-btn'))return;
+  if(ev.target.closest('a,input,label,textarea,select,.share-btn,.gcal-btn,.map-link'))return;
   var btn=ev.target.closest('.ev-toggle');
   var card=ev.target.closest('.collapsible');
   if(!card)return;
@@ -1592,6 +1715,20 @@ document.addEventListener('click',function(ev){
     track('copy_share',{checked_count:checked.length,activities:names.join('｜').slice(0,500)});
     return;
   }
+  var fl=ev.target.closest?ev.target.closest('[data-follow]'):null;
+  if(fl){ track('follow_click',{platform:fl.getAttribute('data-follow')}); return; }
+  var ln=ev.target.closest?ev.target.closest('.line-btn'):null;
+  if(ln){ track('card_share',{activity_name:activityName(ln),method:'line'}); return; }
+  var mp=ev.target.closest?ev.target.closest('.map-link'):null;
+  if(mp){ track('map_click',{activity_name:activityName(mp)}); return; }
+  var gc=ev.target.closest?ev.target.closest('.gcal-btn'):null;
+  if(gc){ track('calendar_add_click',{activity_name:activityName(gc)}); return; }
+  var st=ev.target.closest?ev.target.closest('[data-stat]'):null;
+  if(st){ track('stat_click',{stat:st.getAttribute('data-stat')}); return; }
+  var cf=ev.target.closest?ev.target.closest('[data-cal-filter]'):null;
+  if(cf){ track('filter_click',{filter:cf.getAttribute('data-cal-filter')}); return; }
+  var aj=ev.target.closest?ev.target.closest('[data-area-jump]'):null;
+  if(aj){ track('area_jump',{area:(aj.textContent||'').trim()}); return; }
   var d=ev.target.closest?ev.target.closest('[data-date]'):null;
   if(d){ track('calendar_date',{date:d.getAttribute('data-date')}); }
 });
