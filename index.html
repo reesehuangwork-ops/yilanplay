@@ -84,14 +84,14 @@
 <style>
 :root{
 --bg:#eef4f1; --surface:#ffffff; --surface2:#f4f8f6; --ink:#17332e; --muted:#5d726c;
---line:#d8e4de; --teal:#0d5c52; --teal2:#12806f; --night:#0b2e35; --orange:#e86a17;
---orange-soft:#fff0e2; --amber:#d99a16; --amber-soft:#fdf3d7; --red:#c8402e;
+--line:#d8e4de; --teal:#35665d; --teal2:#668f83; --night:#2e5550; --orange:#c26d3d;
+--orange-soft:#f8eadf; --amber:#bd984e; --amber-soft:#f7efdb; --red:#ad574b;
 --shadow:0 10px 30px rgba(11,46,53,.10); --radius:18px;
 }
 @media (prefers-color-scheme:dark){
 :root{--bg:#0a1e22;--surface:#122e33;--surface2:#17383e;--ink:#eef6f2;--muted:#a9c0b8;
---line:#274a4f;--teal:#5ec9b4;--teal2:#7fd8c4;--orange:#ff9a4d;--orange-soft:#3a2a1c;--red:#ff8a75;
---amber:#f2c14e;--amber-soft:#38301c;--shadow:0 10px 30px rgba(0,0,0,.35)}
+--line:#274a4f;--teal:#8fc7b8;--teal2:#a8d2c5;--orange:#dfa678;--orange-soft:#3a2f28;--red:#e2a198;
+--amber:#dec07f;--amber-soft:#383326;--shadow:0 10px 30px rgba(0,0,0,.35)}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -421,6 +421,51 @@ body{top:0!important}
 .cal-filter{gap:6px;margin-bottom:10px}
 .cal-filter button{min-height:36px;padding:4px 12px;font-size:.88rem}
 .map-link{font-size:.76rem;padding:1px 8px;margin-left:4px;line-height:1.5}
+}
+
+/* soft button palette (2026-12-23): muted fills, dark readable text, no neon glare */
+.rain-alert{background:#f4e5bd;color:#5b471e}
+.rain-indoor{background:#6b5836;color:#fff8e8}.rain-indoor:active{background:#59482d}
+.badge.indoor{background:#dcebf5;color:#315f7d;border-color:#b9d2e4}
+.cal-filter button,.day-tabs button,.cal-nav,.gcal-btn,.map-link,.ev-toggle{border-color:#a9c3ba}
+.cal-filter button[aria-pressed="true"],.day-tabs button[aria-pressed="true"],.collapsible.expanded .ev-toggle{background:#dcebe4;color:#2f5d54;border-color:#9dbeb2}
+.gcal-btn{background:#f4f8f6}.gcal-btn:active{background:#dcebe4;color:#2f5d54}
+.badge.limited,.badge.holiday{background:#f6ddd7;color:#96463b;border-color:#e4b7ad}
+.badge.confirm,.inapp-note{background:#f7efdb;color:#72591f;border-color:#e2d0a0}
+.badge.full{background:#e8ebec;color:#5f6b6e;border-color:#cfd6d8}
+.line-btn{background:#e2f2e6;color:#1f6b42;border:1px solid #a9cdb3;box-shadow:none}
+.line-btn:active{background:#cfe8d6}
+.share-btn{background:#f6e2d2!important;color:#8a4d27!important;border-color:#dfb894!important;box-shadow:none!important}
+.share-btn:active{background:#edd2bd!important;color:#7c4322!important}
+.pick .share-btn{background:#fbf3ec!important;color:#7c4322!important}
+.follow-cta{background:#dcebe4;color:#294f49}
+.follow-cta span{color:#52736b}
+.follow-cta a{background:#fbfaf7;color:#294f49;border:1px solid #b9d0c7;box-shadow:none}
+.pick.sat{background:linear-gradient(135deg,#527f76,#73988d)}
+.pick.sun{background:linear-gradient(135deg,#a96a49,#bd7f57)}
+.filters button[aria-pressed="true"]{background:#f6e2d2;border-color:#dfb894;color:#8a4d27}
+.ev.is-kids,.cal-ev.is-kids{border-color:#dfb894}
+.badge.kids{background:#f6e2d2;color:#8a4d27;border-color:#dfb894}
+.badge.family{background:#f3e8c8;color:#72591f;border-color:#e2d0a0}
+.badge.free{background:#dcebe4;color:#2f5d54;border-color:#b9d0c7}
+.badge.fb{background:#dfeaf7;color:#315f8f;border-color:#bcd2ea}
+.badge.exhibit{background:#e9e2f2;color:#5f4d7a;border-color:#cfc2e0}
+.kids-zone{border-color:#e3c3aa}.kids-zone h2{color:#a95f35}
+.alert{border-color:#dfc98f}
+#copyBtn,.cal-empty button,.save-desk button{background:#f6e2d2;color:#8a4d27;border:1px solid #dfb894;box-shadow:none}
+#copyBtn:active,.cal-empty button:active,.save-desk button:active{background:#edd2bd}
+.social a,.lang-btn{background:#fbfaf7;color:#294f49;box-shadow:0 2px 8px rgba(41,79,73,.14)}
+.lang-btn:active{background:#f6e2d2}
+.cal-cell[aria-pressed="true"]{background:#dcebe4;border-color:#9dbeb2;color:var(--ink)}
+.cal-cell[aria-pressed="true"] .cnt,.cal-cell[aria-pressed="true"] .today-tag{color:var(--muted)}
+.cal-cell[aria-pressed="true"] .cnt i.kids-dot{color:#c26d3d;text-shadow:none}
+.cal-cell[aria-pressed="true"] .cnt i.gen-dot{color:#668f83;text-shadow:none}
+@media (prefers-color-scheme:dark){
+.follow-cta{background:#243f3b;color:#e6f0ec}.follow-cta span{color:#b9cdc6}
+.follow-cta a{background:#334f4a;color:#eef6f2;border-color:#52736b}
+.cal-filter button[aria-pressed="true"],.day-tabs button[aria-pressed="true"],.collapsible.expanded .ev-toggle,.gcal-btn:active{background:#2c4a44;color:#dcebe4;border-color:#52736b}
+.gcal-btn{background:#17383e}
+.cal-cell[aria-pressed="true"]{background:#2c4a44;border-color:#52736b}
 }
 </style>
 <script type="application/ld+json">
@@ -808,7 +853,7 @@ function(k){return k.indexOf("親子")===0?"orange":((k==="聖誕節慶"||k==="�
 var core=OCC.filter(function(o){return o.ev.kids==="core"}).length;
 var fam=OCC.filter(function(o){return o.ev.kids==="family"}).length;
 var gen=OCC.length-core-fam;
-var SEGS=[["親子首選",core,"#e86a17"],["親子友善",fam,"#d99a16"],["一般活動",gen,"#12806f"]];
+var SEGS=[["親子首選",core,"#c98a5f"],["親子友善",fam,"#cdb277"],["一般活動",gen,"#73988d"]];
 var C=2*Math.PI*48, off=0, svg='<circle cx="60" cy="60" r="48" fill="none" stroke-width="22" stroke="rgba(128,128,128,.15)"/>';
 SEGS.forEach(function(s){
 var len=s[1]/OCC.length*C;
