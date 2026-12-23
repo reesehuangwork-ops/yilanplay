@@ -393,6 +393,24 @@ body{top:0!important}
 .pick .share-btn{background:rgba(255,255,255,.92)}
 @media print{.share-btn{display:none!important}}
 
+
+/* compact mobile stats + follow (2026-12-23 screenshot fix) */
+@media (max-width:720px){
+.stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:-26px}
+.stat{padding:8px 2px 7px;border-radius:14px}
+.stat b{font-size:1.28rem;line-height:1.05}
+.stat span{display:block;font-size:.66rem;line-height:1.25}
+.stat .tap{font-size:.6rem;margin-top:1px;white-space:nowrap}
+.follow-cta{gap:6px 8px;margin-top:10px;padding:10px 12px;border-radius:16px}
+.follow-cta b{font-size:.95rem}
+.follow-cta span{flex-basis:100%;font-size:.82rem;line-height:1.35;text-wrap:balance}
+.follow-cta a{padding:5px 14px;min-height:36px;font-size:.85rem}
+.social{gap:6px}
+.social a{padding:5px 11px 5px 7px;font-size:.85rem;gap:5px}
+.social svg{width:19px;height:19px}
+.lang-btn{padding:6px 12px;font-size:.88rem;min-height:36px}
+}
+
 /* compact mobile card buttons (2026-12-23 screenshot fix) */
 @media (max-width:720px){
 .card-actions{display:grid;grid-template-columns:1.45fr 1fr 1.15fr;gap:6px;flex-wrap:nowrap;margin-top:10px}
@@ -424,7 +442,7 @@ body{top:0!important}
 <div class="hero-shade"></div>
 <div class="hero-text"><div class="hero-inner">
 <h1>宜蘭去哪玩？</h1>
-<p class="hero-sub">每日活動 × 週末假日精選 × 親子專區</p><div class="social"><a href="https://www.instagram.com/yilanplay.tw" target="_blank" rel="noopener" aria-label="Instagram @yilanplay.tw"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="igg" x1="0" y1="24" x2="24" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igg)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" stroke="url(#igg)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.5" fill="#d62976"/></svg>IG</a><a href="https://www.threads.com/@yilanplay.tw" target="_blank" rel="noopener" aria-label="Threads @yilanplay.tw"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><text x="12" y="16.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial">@</text></svg>Threads</a><button type="button" class="lang-btn notranslate" id="langBtn" aria-label="Switch language">🌐 EN</button></div><div id="google_translate_element" aria-hidden="true"></div>
+<p class="hero-sub">每日活動 × 週末假日精選 × 親子專區</p><div class="social"><a href="https://www.instagram.com/yilanplay.tw" target="_blank" rel="noopener" aria-label="Instagram @yilanplay.tw"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="igg" x1="0" y1="24" x2="24" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igg)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" stroke="url(#igg)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.5" fill="#d62976"/></svg>Instagram</a><a href="https://www.threads.com/@yilanplay.tw" target="_blank" rel="noopener" aria-label="Threads @yilanplay.tw"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><text x="12" y="16.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial">@</text></svg>Threads</a><button type="button" class="lang-btn notranslate" id="langBtn" aria-label="Switch language">🌐 EN</button></div><div id="google_translate_element" aria-hidden="true"></div>
 <p class="hero-note">資料整理於 2026 年 12 月 22 日，含 Facebook 公開貼文新增活動；出發前請再確認主辦單位公告，報名、名額與票價以各活動頁面為準，戶外活動遇雨可能調整。</p>
 </div></div>
 </header>
@@ -616,7 +634,7 @@ el.innerHTML='<div class="inapp-note">你現在在 App 內建瀏覽器裡，先�
 <p>本頁為活動資訊整理，非主辦單位公告；票價、場次與接駁資訊請以各主辦單位公布為準。Facebook 新增活動出發前請再確認報名方式、名額與票價。</p>
 <p class="creator"><b>製作者：</b>郭小露<br><b>聯繫資訊：</b><a href="mailto:reesehuangwork@gmail.com">reesehuangwork@gmail.com</a></p>
 <p>本站為個人活動資訊整理，與各主辦單位無隸屬關係；活動名稱與商標屬原權利人所有。如有侵權疑慮，請聯絡製作者，我們將儘速移除或更正。</p>
-<div class="social social-foot"><a href="https://www.instagram.com/yilanplay.tw" target="_blank" rel="noopener" aria-label="Instagram @yilanplay.tw"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="igg" x1="0" y1="24" x2="24" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igg)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" stroke="url(#igg)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.5" fill="#d62976"/></svg>IG</a><a href="https://www.threads.com/@yilanplay.tw" target="_blank" rel="noopener" aria-label="Threads @yilanplay.tw"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><text x="12" y="16.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial">@</text></svg>Threads</a></div></footer>
+<div class="social social-foot"><a href="https://www.instagram.com/yilanplay.tw" target="_blank" rel="noopener" aria-label="Instagram @yilanplay.tw"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="igg" x1="0" y1="24" x2="24" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igg)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" stroke="url(#igg)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.5" fill="#d62976"/></svg>Instagram</a><a href="https://www.threads.com/@yilanplay.tw" target="_blank" rel="noopener" aria-label="Threads @yilanplay.tw"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><text x="12" y="16.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial">@</text></svg>Threads</a></div></footer>
 </div>
 
 <script>
