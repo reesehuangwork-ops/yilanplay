@@ -617,7 +617,7 @@ if(!el.dataset.device){el.dataset.device="1";var ua=navigator.userAgent;var tip=
 
 <section class="camp-zone" aria-labelledby="h-camps">
 <h2 id="h-camps">寒假營隊專區｜限額營隊先報名</h2>
-<p class="lead"><strong>2027 年 1 月 18 日至 2 月 3 日</strong>寒假期間，已開放報名的營隊集中在這裡，共 <span id="campCount">12</span> 個，<strong>依適齡由小到大分組、同年紀再依開始日期排序</strong>，每張卡都標適齡，<strong>點年齡標題展開該組營隊</strong>。多數營隊限額、額滿就關，<strong>限額營隊先報名</strong>：早鳥和截止日寫在每張卡上，點連結直接報名。</p>
+<p class="lead"><strong>2027 年 1 月 18 日至 2 月 3 日</strong>寒假期間，已開放報名的營隊集中在這裡，共 <span id="campCount">13</span> 個，<strong>依適齡由小到大分組、同年紀再依開始日期排序</strong>，每張卡都標適齡，<strong>點年齡標題展開該組營隊</strong>。多數營隊限額、額滿就關，<strong>限額營隊先報名</strong>：早鳥和截止日寫在每張卡上，點連結直接報名。</p>
 <div class="kids-grid" id="campGrid"></div>
 </section>
 
@@ -1306,9 +1306,12 @@ DAILY_SPECIALS[r[0]]=(DAILY_SPECIALS[r[0]]||[]).concat([D(r[1],r[2],r[3],r[4],"�
 DAILY_SPECIALS["2027-02-13"]=(DAILY_SPECIALS["2027-02-13"]||[]).concat([D("《虛實交映》推廣活動・藝術導覽",11,12,"11:00–12:00","羅東文化工場 2F 天空藝廊（羅東鎮純精路一段 96 號）","導覽","none",false,"費用需確認・2027/1/14 10:00 起開放報名","配合《虛實交映》日本當代女性藝術展的專場導覽。","https://lcwh.e-land.gov.tw/News_Content.aspx?n=2769&s=412149&sms=13718","羅東文化工場官網",false,false)]);
 DAILY_SPECIALS["2027-02-21"]=(DAILY_SPECIALS["2027-02-21"]||[]).concat([D("礁溪溫泉燈花季・最後一天",17,23,"17:00–23:00 亮燈（燈花季 2/21 結束）","礁溪湯圍溝溫泉公園","節慶","family",true,"免費","溫泉燈花季閉幕日，把握最後一晚賞燈泡腳；縣議會纏花燈區同樣展到 2/21。","https://www.e-land.gov.tw/News_Content.aspx?n=2720&s=413171","宜蘭縣政府公告",false,false)]);
 
+/* 2026-12-23 addition: 失親兒基金會利澤簡冬令營 */
+DAILY_SPECIALS["2027-02-01"]=(DAILY_SPECIALS["2027-02-01"]||[]).concat([D("失親兒基金會利澤簡冬令營",null,null,"2/1–2/3 三天・國小班／國中班","五結鄉利澤簡活動中心","寒假營隊","core",false,"5,000 元・早鳥 4,500 元（12/31 前）・限 20 人","攀岩、垂降、滑索、走繩、藝術與營火，分國小班與國中班；適齡下限需確認，以主辦公告為準。報名至 2027/1/25。","https://www.threads.com/@opkdream/post/DhPo_ZAo_yL","主辦單位 Threads 貼文（失親兒基金會）",false,false)]);
+
 /* winter camp section: collect camps already in DAILY_SPECIALS, dedupe by title, sort by date */
 (function(){
-var deadlines={"華德福":"已開放報名・限 10 人","生態冬令營":"各梯次上課前 5 天截止","KEEPLAYING":"已開放報名","峯云":"已開放預約報名","魚類偵探社":"報名至 1/20 截止","Global Art":"早鳥至 12/25 截止","今日宜創":"私訊索取報名表單","河馬":"額滿為止・每梯 20 名","全球愛":"表單報名・額滿為止","救國團":"早鳥至 12/30 前","雙語營":"報名至 1/3 截止・1/6 公布錄取","走進資優班":"報名至 1/6 截止・1/11 前公布錄取（IG ylsh._113）"};
+var deadlines={"華德福":"已開放報名・限 10 人","生態冬令營":"各梯次上課前 5 天截止","KEEPLAYING":"已開放報名","峯云":"已開放預約報名","魚類偵探社":"報名至 1/20 截止","Global Art":"早鳥至 12/25 截止","今日宜創":"私訊索取報名表單","河馬":"額滿為止・每梯 20 名","全球愛":"表單報名・額滿為止","救國團":"早鳥至 12/30 前","雙語營":"報名至 1/3 截止・1/6 公布錄取","走進資優班":"報名至 1/6 截止・1/11 前公布錄取（IG ylsh._113）","利澤簡":"⚠ 早鳥至 12/31・報名至 1/25 截止・限 20 人"};
 var seen={},camps=[];
 Object.keys(DAILY_SPECIALS).sort().forEach(function(k){
 (DAILY_SPECIALS[k]||[]).forEach(function(e){
