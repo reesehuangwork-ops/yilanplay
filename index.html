@@ -468,9 +468,14 @@ body{background:var(--bg-page)}
 .place-line .map-link{flex:none;margin-left:0}
 .cal-filter button,.area-jump button,.day-tabs button,.filters button,.presets button,.cal-nav{border-radius:var(--radius-pill)}
 .sticky-filter{position:sticky;top:0;z-index:20;background:rgba(248,250,252,.96);backdrop-filter:blur(8px);padding:8px 0 2px;margin:0 -4px}
-.sticky-filter .cal-filter,.sticky-filter .area-jump{flex-wrap:nowrap;overflow-x:auto;padding:2px 4px 8px;margin:0;scrollbar-width:none}
-.sticky-filter .cal-filter::-webkit-scrollbar,.sticky-filter .area-jump::-webkit-scrollbar{display:none}
-.sticky-filter button{flex:none}
+.sticky-filter .cal-filter,.sticky-filter .area-jump{flex-wrap:wrap;overflow:visible;padding:2px 4px 6px;margin:0;gap:6px}
+.sticky-filter button{flex:0 1 auto}
+@media(max-width:720px){
+.sticky-filter{padding:6px 0 0}
+.sticky-filter .cal-filter,.sticky-filter .area-jump{gap:5px;padding:2px 4px 5px}
+.sticky-filter .cal-filter button{min-height:32px;padding:3px 10px;font-size:.82rem}
+.sticky-filter .area-jump button{min-height:30px;padding:2px 9px;font-size:.82rem}
+}
 .cal-filter button[aria-pressed="true"]{background:var(--brand-navy);border-color:var(--brand-navy)}
 .rain-alert{background:var(--brand-yellow-bg);color:#334155;padding:10px 16px;border-bottom:1px solid #F3D98B}
 .rain-capsule summary{cursor:pointer;font-weight:900;color:var(--brand-navy);list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
