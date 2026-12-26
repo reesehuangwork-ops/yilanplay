@@ -122,7 +122,6 @@ a{color:var(--teal)}
 .area-jump button{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:4px 14px;font-weight:700;min-height:40px}
 .area-jump button:active{background:var(--orange-soft)}
 .badge.limited{background:var(--red);color:#fff;border-color:var(--red)}
-.badge.confirm{background:#fff3cd;color:#7a5b00;border-color:#e3c565}
 .badge.full{background:#6c757d;color:#fff;border-color:#6c757d}
 .ev.is-full,.cal-ev.is-full{background:#f1f3f4;opacity:.72}
 .ev.is-full h3,.cal-ev.is-full h4{color:var(--muted)}
@@ -240,7 +239,6 @@ padding:6px 18px;font-weight:900}
 .badge.kids{background:var(--orange);color:#fff;border-color:var(--orange)}
 .badge.family{background:var(--amber);color:#3a2c05;border-color:var(--amber)}
 .badge.free{background:var(--teal);color:#fff;border-color:var(--teal)}
-.badge.fb{background:#1877f2;color:#fff;border-color:#1877f2}
 .badge.exhibit{background:#6b4fa1;color:#fff;border-color:#6b4fa1}
 .ev h3{margin:2px 0 0;font-size:1.12rem;line-height:1.4}
 .ev.meta{font-weight:900;color:var(--teal);font-size:.94rem}
@@ -455,7 +453,7 @@ body{background:var(--bg-page)}
 .badge.kids,.badge.family{background:var(--color-family-bg);color:var(--color-family);border-color:#F6C9A8}
 .badge.indoor{background:var(--color-indoor-bg);color:var(--color-indoor);border-color:#BFDCEC}
 .badge.free{background:var(--color-free-bg);color:var(--color-free);border-color:#BFE0C2}
-.badge.fb,.badge.exhibit{background:#F1F5F9;color:var(--color-muted);border-color:var(--color-border)}
+.badge.exhibit{background:#F1F5F9;color:var(--color-muted);border-color:var(--color-border)}
 .badge.limited,.badge.holiday{background:#FFF1F0;color:#B42318;border-color:#F3C6C0}
 .badge.full{background:#E5E7EB;color:#64748B;border-color:#D1D5DB}
 .ev.is-full,.cal-ev.is-full{background:#F3F4F6;opacity:.68}
@@ -733,7 +731,7 @@ if(!el.dataset.device){el.dataset.device="1";var ua=navigator.userAgent;var tip=
 <li><a href="https://www.cdns.com.tw/articles/1506984" target="_blank" rel="noopener">中華日報：宜蘭縣立圖書館 12/20 試營運與閱讀市集</a>；天氣預報：<a href="https://weather.com/tw/%E5%AE%9C%E8%98%AD%E7%B8%A3/city/%E7%A4%81%E6%BA%AA%E9%84%89/tenday" target="_blank" rel="noopener">weather.com 礁溪 10 天預報（12/19 查核）</a></li>
 <li>行事曆紅字放假日：行政院人事行政總處政府行政機關辦公日曆表（2026 年 12 月、2027 年），整理參考 <a href="https://govmeow.com.tw:443/calendar/" target="_blank" rel="noopener">2027 國定假日與連假行事曆</a></li>
 </ul>
-<p>本頁為活動資訊整理，非主辦單位公告；票價、場次與接駁資訊請以各主辦單位公布為準。Facebook 新增活動出發前請再確認報名方式、名額與票價。</p>
+<p>本頁為活動資訊整理，非主辦單位公告；票價、場次與接駁資訊請以各主辦單位公布為準。出發前請再確認報名方式、名額與票價。</p>
 <p class="creator"><b>製作者：</b>郭小露<br><b>聯繫資訊：</b><a href="mailto:reesehuangwork@gmail.com">reesehuangwork@gmail.com</a></p>
 <p>本站為個人活動資訊整理，與各主辦單位無隸屬關係；活動名稱與商標屬原權利人所有。如有侵權疑慮，請聯絡製作者，我們將儘速移除或更正。</p>
 <div class="social social-foot"><a href="https://www.instagram.com/yilanplay.tw" target="_blank" rel="noopener" aria-label="Instagram @yilanplay.tw"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="igg" x1="0" y1="24" x2="24" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="url(#igg)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" stroke="url(#igg)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.5" fill="#d62976"/></svg>Instagram</a><a href="https://www.threads.com/@yilanplay.tw" target="_blank" rel="noopener" aria-label="Threads @yilanplay.tw"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#000"/><text x="12" y="16.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial">@</text></svg>Threads</a></div></footer>
@@ -991,7 +989,6 @@ if(occCount===1)return '<span class="badge limited">單日限定</span>';
 return ""}
 function extraBadges(e,occCount){var b=limitedBadge(e,occCount);
 if(isFull(e))b+='<span class="badge full">已額滿</span>';
-if(needsConfirm(e))b+='<span class="badge confirm">詳情請見原文</span>';
 return b}
 function mapLinkHtml(place){var q=encodeURIComponent("宜蘭 "+place.replace(/[（(].*?[）)]/g,"").trim());
 return ' <a class="map-link" href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener" aria-label="用 Google Maps 導航到'+place+'">📍 導航</a>'}
@@ -1018,7 +1015,6 @@ var badges=(occ&&occ.dateLabel)
 if(e.kids==="core")badges+='<span class="badge kids">親子首選</span>';
 if(e.kids==="family")badges+='<span class="badge family">親子友善</span>';
 if(e.free)badges+='<span class="badge free">免費</span>';
-if(e.fb)badges+='<span class="badge fb">Facebook 新增</span>';
 badges+=extraBadges(e,e.days?e.days.length:null);
 return '<article class="ev'+(e.kids==="core"?' is-kids':'')+(isFull(e)?' is-full':'')+'"><div class="card-top"><div class="card-time meta">'+((occ&&occ.dateLabel)?cleanTime(e):e.time)+'</div><div class="badges">'+badges+'</div></div>'+
 '<h3>'+e.title+'</h3><div class="place-line"><span>'+e.place+'</span>'+mapLinkHtml(e.place)+'</div>'+
@@ -1534,7 +1530,6 @@ if(isIndoor(e))badges+='<span class="badge indoor">室內</span>';
 if(e.kids==="core")badges+='<span class="badge kids">親子首選</span>';
 if(e.kids==="family")badges+='<span class="badge family">親子友善</span>';
 if(e.free)badges+='<span class="badge free">免費</span>';
-if(e.fb)badges+='<span class="badge fb">Facebook 新增</span>';
 if(e.exhibit)badges+='<span class="badge exhibit">展期中</span>';
 return '<article class="cal-ev'+(e.kids==="core"?' is-kids':'')+(isFull(e)?' is-full':'')+'">'+
 '<div class="card-top"><div class="t card-time">'+e.time+'</div><div class="badges">'+badges+'</div></div><h4>'+e.title+'</h4>'+
@@ -1702,7 +1697,6 @@ var e=o.ev,tags=[];
 if(e.kids==="core")tags.push("親子首選");
 if(e.kids==="family")tags.push("親子友善");
 if(e.free)tags.push("免費");
-if(e.fb)tags.push("Facebook 新增");
 return '<label class="share-item"><input type="checkbox" value="'+o.uid+'"'+
 (HOT_UIDS.indexOf(o.uid)>=0?" checked":"")+'><span><span class="t">'+e.title+'</span><br>'+
 '<span class="m">'+cleanTime(e)+'<br>'+e.place+(tags.length?"<br>"+tags.join("・"):"")+'</span></span></label>';
@@ -1733,7 +1727,6 @@ var e=o.ev,tags=[];
 if(e.kids==="core")tags.push("親子首選");
 if(e.kids==="family")tags.push("親子友善");
 if(e.free)tags.push("免費");
-if(e.fb)tags.push("Facebook 新增");
 lines.push("・"+e.title);
 lines.push("　"+cleanTime(e)+"｜"+e.place);
 lines.push("　費用："+e.fee+(tags.length?"（"+tags.join("・")+"）":""));
