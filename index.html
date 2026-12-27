@@ -1381,8 +1381,7 @@ top.map(function(o){return "<li>"+o.ev.title+(isFull(o.ev)?"（⚠ 已額滿）"
 '<p>⚠ 壯圍沙丘迎曙光音樂會時間待縣府公布，出發前請再確認；寒假營隊多個早鳥 12/31 截止，限額先報名。</p>'}
 })();
 var calEventKeys=Object.keys(calByDate).sort();
-var calToday=new Date();calToday.setHours(0,0,0,0);
-var calTodayKey=dateKey(calToday.getFullYear(),calToday.getMonth()+1,calToday.getDate());
+var calTodayKey=(function(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){var d=new Date();return dateKey(d.getFullYear(),d.getMonth()+1,d.getDate())}})();
 function calDefaultKey(){
 var upcoming=calEventKeys.filter(function(k){return k>=calTodayKey});
 var saturday=upcoming.filter(function(k){return parseKey(k).getDay()===6})[0];
@@ -1397,7 +1396,7 @@ if(diff<bestDiff||(diff===bestDiff&&k>best)){best=k;bestDiff=diff}
 return best;
 }
 var calFilters={indoor:false,kids:false,free:false};
-var calSelected=calDefaultKey();
+var calSelected=calTodayKey; /* 一打開停在今天；回到最近週六按鈕仍用 calDefaultKey() */
 var __landingDate=null;
 try{var __dq=new URLSearchParams(location.search).get("date");
 if(__dq&&/^\d{4}-\d{2}-\d{2}$/.test(__dq)){calSelected=__dq;__landingDate=__dq;
