@@ -1737,6 +1737,7 @@ renderCalendar();
 renderCalDay();
 if(__landingDate){var __box=document.getElementById("calDay");
 if(__box&&__box.scrollIntoView)setTimeout(function(){__box.scrollIntoView({behavior:"smooth",block:"start"})},350);}
+if(location.hash==="#h-nye"){var __nye=document.getElementById("h-nye");if(__nye)setTimeout(function(){__nye.scrollIntoView({behavior:"auto",block:"start"})},350);}
 
 /* share builder: tick featured occurrences (Sat + Sun, plus same-week holiday), copy only
 the ticked ones grouped by date + rain note + page URL */
